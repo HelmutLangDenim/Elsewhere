@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elsewhere · Colorado home finder</title>
+<meta name="description" content="Explore an interactive Colorado home search concept by Ethan Ni. Fictional homes and asking prices.">
+<link rel="stylesheet" href="entrance.css"><link rel="stylesheet" href="market.css"></head><body>
+<dialog id="arrival" data-porch="loading" aria-labelledby="hello22" open>
+ <img hidden id="alpine" src="alpine.png" alt=""><img hidden id="forestF" src="pines.png" alt=""><img hidden id="walnut28" src="walnut.png" alt=""><img hidden id="hearth27" alt="" src="hearth.png"><img hidden id="vista26" src="vista.png" alt=""><img hidden id="materials25" src="materials.png" alt=""><div id="lens24"><div id="stage24"><img id="room22" src="foyer.png" alt="" draggable="false" fetchpriority="low"><canvas id="soffit24" aria-hidden="true"></canvas><canvas id="floor24" aria-hidden="true"></canvas></div></div>
+ <div id="shade23"></div>
+ <div id="wall23"><img id="house22" src="entry.png" alt="" fetchpriority="high" draggable="false"><div id="threshold23"><div id="hinge23"><canvas id="leaf23" width="263" height="370" aria-hidden="true"></canvas><div id="grain23"></div></div></div></div>
+ <div id="curtain" role="status">
+  <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+   <path d="M8 69V32L43 9V69H8ZM25 69V43L72 16V69H25Z"/>
+   <path d="M28 67V45L40 38V67Z" fill="#efcf97" stroke="none"/>
+  </svg>
+  <span class="arrivalNote">Preparing the entrance</span>
+ </div>
+ <div class="frame22">
+  <div class="mast22"><span><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 28V13L18 3V28H2ZM10 28V17L29 6V28H10Z"/></svg>Elsewhere</span><button id="skip22">Skip intro &nbsp; ↗</button></div>
+  <h1 id="hello22">Welcome <i>home.</i></h1>
+  <button id="door22" aria-label="Open the front door and enter Elsewhere" autofocus><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button>
+  <button id="enter22">Step inside</button>
+  <div id="modes24" role="group" aria-label="Entrance motion"><button id="glide24" aria-pressed="true">Straight in</button><button id="walk24" aria-pressed="false">Fireside</button></div>
+ </div>
+</dialog>
+<script data-entry-queue>
+// These buttons already exist while the market datasets are downloading.
+;(()=>{
+ const box=document.getElementById('arrival')
+ const queue=()=>{box.dataset.queued='inside'}
+ document.getElementById('door22').onclick=queue
+ document.getElementById('enter22').onclick=queue
+ document.getElementById('skip22').onclick=()=>{box.dataset.queued='skip';box.close()}
+})()
+</script>
+<main id="cover20">
+<header><strong>Elsewhere</strong><a href="#activity">Compare homes ↓</a><a href="https://github.com/HelmutLangDenim/Elsewhere">GitHub ↗</a></header>
+<div class="intro20"><small>Colorado &nbsp; / &nbsp; Interactive prototype</small><h1>Colorado,<br><i>up close.</i></h1><p>Three fictional homes. Six months of asking prices.</p></div>
+</main>
+<section id="activity"><div class="title"><h2>Market pulse</h2><button id="filter" aria-pressed="false">Saved (0)</button></div>
+<div id="homes"></div>
+<article id="detail" aria-live="polite"></article>
+<footer>Fictional data · Concept imagery · No live MLS feed &nbsp; / &nbsp; <a href="./">Replay entrance ↗</a></footer></section>
+<script src="market.js"></script><script src="entrance.js"></script></body></html>
