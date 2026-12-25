@@ -6,9 +6,13 @@
 
 [![Enter the Elsewhere mountain home](entry.png)](https://helmutlangdenim.github.io/Elsewhere/)
 
-## The buyer question
+## Who Elsewhere is for
 
-A $40,000 price cut catches your eye. Is the home actually competitive for its size and location? Elsewhere connects price changes with nearby asking prices, monthly cost scenarios and a personal shortlist.
+A home drops from $525,000 to $485,000. Is it a good deal, or was it priced too high to begin with? Elsewhere helps two kinds of buyers decide which homes deserve a closer look.
+
+**First-time homebuyers** can see when a price cut brings a home within reach. Set a $500,000 limit in **Homes**, check how the asking price has changed, then use **Run numbers** to see how different down payments affect the estimated monthly cost. Save the homes that fit your budget to **Watchlist**.
+
+**Real estate investors** can use **Pulse** to spot reductions and **Price timeline** to distinguish a one-time cut from repeated drops. Compare the current ask per square foot with similar homes in the same ZIP code. A $40,000 cut might still leave a property above the local median. That comparison helps narrow the shortlist before researching rents, repairs and operating costs.
 
 ## Try the prototype
 
@@ -37,3 +41,4 @@ The public demo contains 288 fictional catalog homes across 12 Colorado cities a
 With Python 3 installed, run `python -m http.server 8000 --bind 127.0.0.1` in the extracted project directory. Open [localhost](http://127.0.0.1:8000/) and press Ctrl+C to stop the local server. Gallery photos require internet access.
 
 **My role** · Product concept, buyer workflows, visual direction and iterative review. Development, testing and artwork were AI-assisted.
+
