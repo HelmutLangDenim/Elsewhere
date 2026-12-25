@@ -1,4 +1,3 @@
-const $=id=>document.getElementById(id)
 // Camera plane and door share the same coordinates in the 1672 x 941 photograph.
 function doorGeometry22(w,h){
  const scale=Math.max(w/1672,h/941)

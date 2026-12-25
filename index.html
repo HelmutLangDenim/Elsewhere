@@ -1,9 +1,741 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elsewhere · Colorado home finder</title>
-<meta name="description" content="Explore an interactive Colorado home search concept by Ethan Ni. Fictional homes and asking prices.">
-<link rel="stylesheet" href="entrance.css"><link rel="stylesheet" href="market.css"></head><body>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<title>Elsewhere · Colorado markets · Alpenglow</title>
+<meta name="theme-color" content="#ac7a36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elsewhere">
+<link rel="stylesheet" href="entrance.css"><link rel="stylesheet" href="market.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--paper:#f8f7f2;--ink:#242128;--ash:#6c6869;--line:#dcd9d3;--signal:#ff562c;--rust:#b23714;--mint:#08735e;--mono:"Cascadia Mono",Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,.btn,input,select{font:inherit;color:inherit;cursor:pointer;background:transparent;padding:10px 14px;border:1px solid var(--line);border-radius:5px;text-decoration:none}button:hover,.btn:hover{background:#eae7df}input{cursor:text}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #fb7638;outline-offset:2px}
+header,.line,.controls,.buttons,.tabs,.brand,.strip,.bar{display:flex;align-items:center;gap:12px}
+header{height:72px;padding:0 4%;background:#201e24;color:white;gap:24px}
+.brand{font-size:27px;letter-spacing:-1.5px;font-weight:750;margin-right:22px;gap:10px}
+header button{color:#c7c3c8;border:none;border-radius:0;height:100%;padding:0 4px;font-weight:600}
+header button:hover,header .active{color:white;background:none;box-shadow:inset 0 -3px var(--signal)}
+.right{margin-left:auto}
+header small,.label,#tape button,.tag,th,.mono,#number,.bar,footer{font:12px/1.45 var(--mono);letter-spacing:.025em}
+header small{color:#dcd9df}header small:before{content:'◈';color:var(--signal);font-size:17px;margin-right:8px}
+#tape{display:flex;overflow:auto;background:white;border-bottom:1px solid var(--line);scrollbar-width:none;padding:0 4%}
+#tape button{border:none;border-right:1px solid var(--line);padding:12px 22px;white-space:nowrap;border-radius:0}#tape button:first-child{padding-left:0}
+#tape b{margin-left:10px}#tape em{color:var(--rust);font-style:normal;margin-left:9px}
+main{margin:auto;max-width:1640px;padding:24px 4%}
+h1,h2,p{margin:0}h1,h2{letter-spacing:-1.3px;line-height:1.12}h1{font-size:clamp(27px,3vw,42px)}h2{font-size:26px}
+.muted,small,footer,.label{color:var(--ash);font-size:13px}.label,th,.tag{font-size:11px;text-transform:uppercase;letter-spacing:.075em}
+#summary{display:flex;gap:10px;margin-left:auto;overflow:auto;scrollbar-width:none}
+.metric{white-space:nowrap;background:#fff;border-radius:30px;font:13px var(--mono);padding:8px 14px}.metric b{color:var(--rust)}
+#hero{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(415px,1fr);gap:clamp(22px,3vw,52px);margin:20px 0 30px}
+#gallery{min-width:0;display:flex;flex-direction:column;gap:9px}
+#media{position:relative;flex:1;min-height:346px;border-radius:10px;background:#eae6df;overflow:hidden;display:grid;place-items:center}
+#pic{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;cursor:zoom-in;touch-action:pan-y}
+#media .line{position:absolute;bottom:14px;left:15px;right:15px;gap:5px;pointer-events:none}
+#media button,#number,#badge,#source{pointer-events:auto;border:none;background:#1c1a20de;color:white;border-radius:5px;min-height:39px;display:inline-flex;align-items:center;justify-content:center}
+#media button{font-size:22px;padding:3px 14px}#media button:hover{background:#121112}
+#number,#source{padding:9px 12px}#source{font-size:13px;text-decoration:none}
+#badge{position:absolute;left:15px;top:15px;min-height:0;background:#fff;color:var(--ink);font:600 12px var(--mono);padding:8px 12px;text-transform:uppercase}
+#badge:before{content:'';width:8px;height:8px;background:var(--signal);border-radius:50%;margin-right:7px}
+.strip{gap:8px}.strip button{position:relative;flex:1;min-width:0;overflow:hidden;height:clamp(48px,5.1vw,83px);padding:0;border:none;border-radius:6px;background:#e2e0d8}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}.strip .current{outline:3px solid var(--signal);outline-offset:-3px}
+#stats{min-width:0}.star{font-size:24px;border:none;padding:3px 9px;color:var(--rust)}.info{margin:7px 0 15px;color:var(--ash)}
+.pair{display:flex;align-items:end;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:13px 0}
+.price{font-size:clamp(32px,3.4vw,50px);font-weight:650;line-height:1.1;letter-spacing:-2px}
+.delta{font:600 14px var(--mono);padding:6px 10px;border-radius:5px;color:var(--rust);background:#ffe4d9;display:inline-block;margin-bottom:5px}.up{color:var(--mint);background:#d8f0e8}
+.tabs{gap:0;background:#eae8e2;padding:3px;border-radius:6px}.tabs button{font-size:12px;padding:6px 11px;border:none}.tabs .active{background:white;box-shadow:0 1px 4px #25202818;font-weight:600}
+#scrub{touch-action:pan-y;cursor:crosshair;position:relative;margin:4px 0}#scrub svg{display:block;width:100%;height:110px}
+.bar{justify-content:space-between;color:var(--ash)}#readout{color:var(--ink);font-weight:600}
+.buttons{margin:17px 0 10px;gap:7px}.buttons>*{flex:1;text-align:center;font-weight:600;font-size:14px;padding:12px 5px;white-space:nowrap}
+.primary{background:var(--ink);color:white;border-color:var(--ink)}.primary:hover{background:#454239}.buttons .primary{background:var(--signal);color:#1f1716;border-color:var(--signal);flex:1.3}.buttons .primary:hover{background:#ff7850}
+.controls{border-top:2px solid var(--ink);padding:22px 0 14px;flex-wrap:wrap}.controls select,.controls input{font-size:14px;background:white;padding:9px 12px}.controls input{width:190px}
+.list{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}td,th{padding:11px 13px;border-bottom:1px solid var(--line)}th{color:var(--ash);border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:5px}td{font:14px var(--mono)}tbody tr{cursor:pointer}tbody tr:hover{background:#edebe3}tr.chosen{background:#ffede4;box-shadow:inset 3px 0 var(--signal)}.thumb{width:68px;height:46px;border-radius:4px;object-fit:cover}.name{font:650 15px 'Segoe UI',sans-serif;text-align:left;border:none;padding:0}.name small{display:block;font-weight:400}
+footer{margin:24px 0;line-height:1.8}.mobile{display:none}#empty{padding:20px}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:12px;padding:22px;width:min(94vw,530px);max-height:92dvh}dialog::backdrop{background:#151319bd}
+dialog p{margin:13px 0}.record,dialog label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}dialog input{width:145px;font-size:16px;background:white}#results{padding:13px;background:#ffe9dd;margin:14px 0}
+#modal.wide{width:min(94vw,860px)}#modal.viewer{width:min(96vw,1220px);padding:12px;background:#201e24;color:white}#modal.viewer button:hover{background:#444138}#full{display:block;max-width:100%;width:100%;height:69dvh;object-fit:contain;touch-action:pan-y;cursor:zoom-in}#zoomArea{overflow:auto;margin-top:10px}#full.large{width:175%;max-width:none;height:auto;cursor:zoom-out;touch-action:auto}
+@media(max-width:990px){header{gap:14px}.brand{margin-right:0}main{padding:18px 2%}#hero{grid-template-columns:minmax(0,1fr) 390px}.top{flex-wrap:wrap}#summary{margin-left:0}.controls h2{width:100%}.controls input{margin-left:0}header small{font-size:11px}}
+@media(max-width:790px){header{height:58px;gap:9px;padding:0 3%}header small{display:none}.brand{font-size:21px;gap:6px;margin-right:auto}.brand svg{width:24px}header button{font-size:13px}main{padding:16px 13px}.top h2{font-size:23px}#hero{display:block;margin:13px 0 20px}#media{min-height:0;height:clamp(215px,62vw,380px)}#stats{margin-top:15px}.buttons>*{font-size:13px}#media .line{left:9px;right:9px;bottom:9px}#source{padding:8px;font-size:12px}.metric{font-size:12px}#hero .line{gap:6px}#scrub svg{height:95px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.controls input,.controls h2{grid-column:1/-1}.controls select,.controls input{min-width:0;width:100%;font-size:16px;padding:9px 6px}.mobile{display:block;color:var(--ash);font-size:11px}thead{display:none}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-bottom:1px solid var(--line);padding:12px 7px;text-align:left;white-space:normal}td{border:none;padding:0;font-size:14px}td:first-child{grid-column:1/3}td:last-child{grid-area:1/3;text-align:right}td:nth-child(4),td:nth-child(5){display:none}td:nth-child(6){text-align:right}.thumb{width:48px}.name{font-size:14px}.star{min-height:42px}dialog{padding:14px}.viewer .line{flex-wrap:wrap}#full{height:60dvh}.bar{font-size:11px}.line h2{font-size:21px}.pair{align-items:center}.delta{font-size:12px}.info{font-size:14px}}
+.duo{width:100%;height:100%;object-fit:cover} @media(max-width:390px){.brand{font-size:18px}header{gap:3px}.brand svg{width:18px}header button{font-size:12px}.price{font-size:28px}.bar{font-size:10px}.line h2{font-size:19px}} #regions{max-width:1640px;margin:auto;padding:26px 4%}#totals{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:20px 0;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#totals>div{padding:16px 20px;background:white}#totals b{display:block;font-size:clamp(22px,2.2vw,34px);letter-spacing:-1px}#totals>div:nth-child(2) b{color:var(--rust)}
+.regionTools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding-bottom:20px;border-bottom:2px solid var(--ink)}.regionTools label{font-size:13px;white-space:nowrap}.regionTools input[type=checkbox]{accent-color:var(--rust);vertical-align:middle}.regionTools select,#findArea{background:white;font-size:14px}#findArea{flex:1;min-width:150px}
+.regionGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:3%;padding-top:20px;align-items:start}
+#areaCount{padding:0 8px 11px}#areaRows button{display:grid;grid-template-columns:2fr 1fr .9fr .9fr;align-items:center;text-align:right;width:100%;border:none;border-bottom:1px solid var(--line);padding:13px 10px;font:14px var(--mono);gap:8px;border-radius:0}
+#areaRows button.selected{background:#ffebe0;box-shadow:inset 3px 0 var(--signal)}
+#areaRows button>div:first-child{text-align:left;font-family:"Segoe UI",sans-serif}#areaRows small{display:block;font:11px var(--mono);margin-top:3px}#areaRows strong{color:var(--rust)}
+#areaRows i{display:block;height:3px;margin-top:5px;background:var(--signal)}
+#regionDetail{position:sticky;top:10px;background:white;padding:20px;border:1px solid var(--line);border-radius:10px}
+#regionDetail h2{margin:7px 0 12px}#regionDetail p{margin:10px 0}#regionDetail .line{justify-content:space-between;gap:7px;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}#regionDetail button,#regionDetail .btn{display:block;margin-top:10px;text-align:center;width:100%;font-size:14px}
+#more{margin-top:16px}#areaRows p{padding:20px}#radar{color:#ffa184}
+@media(max-width:790px){header{height:auto;min-height:58px;flex-wrap:wrap;gap:4px}header .brand{width:100%;justify-content:center;padding:5px}header button{flex:1;padding:8px 1px}#regions{padding:14px 12px}#totals{grid-template-columns:1fr 1fr;margin:12px 0}#totals>div{padding:9px 12px}.regionTools{gap:7px}.regionTools .tabs{width:100%}.regionTools button{flex:1;font-size:14px}.regionTools select,#findArea{font-size:16px;min-width:0;width:100%;flex:auto}.regionGrid{display:flex;flex-direction:column;gap:14px}.regionGrid>div, #regionDetail{width:100%}#regionDetail{position:static;order:-1;padding:12px}#areaRows button{font-size:12px;padding:10px 5px;grid-template-columns:1.6fr 1fr .7fr .8fr}#areaRows small{font-size:10px}#areaCount{font-size:11px}#period{margin:0}}
+#catalog{max-width:1640px;margin:auto;padding:24px 4%}#stats16{margin:19px 0 16px;gap:10px}#stats16>div{flex:1;background:white;border:1px solid var(--line);padding:13px 16px;border-radius:8px}#stats16 b{display:block;font-size:25px;letter-spacing:-.8px}#stats16>div:nth-child(2) b{color:var(--rust)}
+#catalog .regionTools{gap:8px}#catalog .regionTools input[type=search]{flex:1;min-width:160px;background:white}#catalog select{padding:10px 7px;background:white;font-size:14px}#bar16{margin:13px 0}#grid16{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(305px,1fr);align-items:start;gap:24px}
+#list16 .entry{display:grid;grid-template-columns:2fr .8fr .9fr 43px;align-items:center;border-bottom:1px solid var(--line);padding:12px 6px;gap:9px;cursor:pointer}#list16 .entry:hover{background:#f0ede6}#list16 .chosen{background:#ffebe0;box-shadow:inset 3px 0 var(--signal)}#list16 .name{padding-left:7px}#list16 small{display:block;font-size:12px}#list16 .entry>div{text-align:right;font:14px var(--mono)}#list16 .entry>div:nth-child(3) b{color:var(--rust)}.page16{justify-content:space-between;margin-top:20px}button:disabled{cursor:default;opacity:.45}
+#details16{background:white;border:1px solid var(--line);border-radius:10px;padding:19px;position:sticky;top:12px;max-height:95dvh;overflow:auto}#details16 h2{margin:10px 0 3px}#details16 .price{margin:16px 0 9px;font-size:34px}#details16 .btn,#details16>button{display:block;text-align:center;width:100%;margin-top:10px}#details16 .record{font-size:14px}#details16 p{margin:10px 0}#details16 .buttons{margin:12px 0}#catalog .back16{display:none}
+@media(max-width:850px){#catalog{padding:14px 12px}#catalog .top{align-items:start}#coverage16{margin:0}#grid16{grid-template-columns:1fr;gap:12px}#details16{position:static;grid-row:1;max-height:none;padding:15px}#stats16{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}#stats16>div{padding:8px 11px}#stats16 b{font-size:19px}#catalog select{flex:1;min-width:43%;font-size:16px}#catalog .regionTools input[type=search]{width:100%;flex:auto;font-size:16px}#list16 .entry{grid-template-columns:1fr 1fr 40px;gap:6px}#list16 .entry .name{grid-column:1/3}#list16 .entry .star{grid-area:1/3}#list16 .entry>div{text-align:left;padding-left:7px}#catalog .back16{display:block}#bar16{font-size:13px}#bar16 button{padding:8px}header button{font-size:12px}}
+</style><style>
+#pulse{max-width:1550px;margin:auto;padding:30px 4% 40px}
+.pTop,#pForm,#pChips,.pLine,.pHead,.pLegend,.pNumbers{display:flex;align-items:center;gap:10px}
+.pTop,.pLine,.pHead{justify-content:space-between}
+#pulse h1{font-size:clamp(31px,3.3vw,52px);letter-spacing:-.055em;margin:3px 0;line-height:1.14}
+.pKicker,#pulse .pNote,.pLegend,.pNum,.pAxis{font:12px/1.4 var(--mono);letter-spacing:.02em}
+.pKicker{color:var(--rust);font-weight:bold}
+#pForm{background:white;border:1px solid var(--line);padding:4px;border-radius:10px;width:min(390px,42%)}
+#pQuery{border:none;min-width:0;flex:1;padding:8px}
+#pForm button,#pBrowse{background:#29261d;color:white;border:0;font-weight:600}
+#pChips{margin:17px 0 21px;overflow:auto;scrollbar-width:thin;gap:7px;padding:2px}
+#pChips button{white-space:nowrap;font-size:13px;border-radius:30px;padding:7px 14px}
+#pChips [aria-pressed=true]{color:white;background:#2a271e;border-color:#2a271e}
+.pLayout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr);gap:18px}
+.pPanel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px 25px;min-width:0}
+#pulse h2{font-size:21px;letter-spacing:-.04em;margin:0}
+#pulse .pNote{color:#6a675e}
+#pulse .pDark{background:#28251c;color:#fff;border-color:#28251c}
+.pNumbers{gap:0;margin:20px 0 13px}
+.pNumbers>div{flex:1;border-left:1px solid #4c4940;padding-left:5%}
+.pNumbers>div:first-child{border:0;padding:0}
+.pNumbers b{display:block;font-size:clamp(23px,2.5vw,39px);letter-spacing:-.055em;line-height:1.17}
+.pNumbers>div:nth-child(2) b{color:#ff825d}
+.pNumbers span,.pLegend,.pAxis{color:#d0cdc4;font-size:12px}
+.pLegend{gap:14px;flex-wrap:wrap}
+.pLegend span:before{content:'';display:inline-block;width:9px;height:9px;background:#b4b1a8;border-radius:2px;margin-right:6px}
+.pLegend span+span:before{background:#ff7951}
+.pChart{display:flex;gap:1.3%;background:repeating-linear-gradient(0deg,transparent 0 39px,#ffffff14 39px 40px);margin:16px 0 0}
+.pChart button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;height:171px;border:0;padding:0;border-radius:4px 4px 0 0;font:12px var(--mono)}
+.pChart button:hover,.pChart button[aria-pressed=true]{background:#ffffff22}
+.pChart button[aria-pressed=true]{outline:2px solid #ff875d}
+.pChart i{background:#b4b1a8;width:82%;border-radius:4px 4px 0 0;display:flex;align-items:end;overflow:hidden;margin-top:5px}
+.pChart em{background:#ff7951;width:100%}
+.pAxis{display:flex;justify-content:space-between;border-top:1px solid #7c7970;padding-top:7px}
+#pReadout{font-size:13px;margin:13px 0 0;color:#f3f0e7;min-height:19px}
+.pLocal{display:grid;grid-template-columns:1fr 74px 64px;gap:12px;align-items:center;text-align:left;width:100%;border:0;border-top:1px solid #eeedf1;border-radius:0;padding:10px 0;font-weight:600;font-size:14px}
+.pLocal:hover,.pListing:hover{background:#faf5ef}
+.pLocal i{height:7px;border-radius:2px;background:#eeeae6;overflow:hidden}
+.pLocal em{height:100%;display:block;background:#ed633e}
+.pLocal b{text-align:right;font:600 14px var(--mono)}
+.pSub{font-size:13px;color:#6b685f;margin:4px 0 14px}
+.pBoard{margin-top:18px}
+.pHead{flex-wrap:wrap;margin-bottom:14px}
+.pHead select{padding:8px;font-size:14px}
+.pListing{display:grid;grid-template-columns:2fr 1.1fr 1fr 1fr .8fr;gap:12px;text-align:left;width:100%;border:0;border-top:1px solid #e6e4de;border-radius:0;align-items:center;padding:13px 5px}
+.pListing small{display:block;color:#6c6960;font-size:13px;margin-top:2px}
+.pDrop{color:#ae3616;font-weight:650}
+.pWarning{color:#99310e;background:#fff2db;padding:9px 12px;border-radius:6px;margin:10px 0;font-size:14px}
+.pBoard .pLine{flex-wrap:wrap}
+@media(max-width:1050px){header small{display:none}.pPanel{padding:18px}.pLayout{grid-template-columns:minmax(0,1.6fr) minmax(265px,1fr)}}
+@media(max-width:850px){.pLayout{grid-template-columns:1fr}.pTop{align-items:stretch;flex-direction:column}#pForm{width:100%}#pulse{padding:18px 12px}.pListing{grid-template-columns:1.6fr 1fr;text-align:right;font-size:14px}.pListing>span:first-child{text-align:left;grid-row:span 2}.pListing .pExtra{display:none}.pPanel{padding:15px}.pChart button{font-size:10px}.pNumbers b{font-size:clamp(19px,5.3vw,28px)}.pNumbers>div{padding-left:3%}.pLegend{font-size:10px;gap:9px}.pDark .pLine{flex-wrap:wrap}#pChips{margin:10px 0 14px}.pHead{gap:8px}header button{font-size:12px;white-space:nowrap}header button:last-of-type{font-size:0}header button:last-of-type:after{content:'Compare';font-size:12px}}
+@media(max-width:480px){.pChart button:nth-child(even){color:transparent}.pChart button:hover{color:white}.pLegend{font-size:11px}.pAxis{font-size:10px}.pNumbers span{font-size:11px}}
+.pAxis{gap:1.3%}.pAxis span{flex:1;text-align:center;min-width:0;font-size:11px}
+@media(max-width:1150px){.pAxis span{font-size:10px}}
+@media(max-width:580px){.pAxis span:nth-child(even){visibility:hidden}.pAxis span:first-child{text-align:left}.pAxis span:last-child{visibility:visible;text-align:right}.pAxis span:nth-child(11){visibility:hidden}}
+@media(max-width:390px){header{padding:0 5px}header button,header button:last-of-type:after{font-size:11px}}
+</style><style>#activity18{max-width:1440px;padding:28px 4%;margin:auto}
+.xTop,.xRow,#launch18,#profiles18{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#launch18{background:#29261d;border-radius:12px;color:white;margin:0 0 18px;padding:15px 22px;width:100%;text-align:left;border:0}
+#notice18{width:100%;background:#e1f1e9;border-color:#a8cbb8;color:#15543c;text-align:left;margin-bottom:12px;font-weight:600}#launch18:hover{background:#39362d}#launch18 b{font-size:18px}#launch18 small{display:block;color:#d6d3ca;margin-top:3px}
+#launch18 svg{width:150px;height:48px}#launch18 strong,.xCap{color:#ff936f;font:13px var(--mono)}
+.xGrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);gap:16px}
+#graph18{background:#28251c;color:#fff;border-radius:15px;padding:24px;min-width:0}
+#graph18 button{padding:6px 9px;border-color:transparent;font-size:14px}
+#graph18 button:hover,#graph18 button[aria-pressed=true]{background:#4d4a41;color:white}
+#graph18 h2{margin:20px 0 0;font-size:26px}#graph18 .xTop{font:13px var(--mono);color:#e0ddd4}
+#quote18{font:700 clamp(30px,3vw,46px) "Segoe UI",sans-serif;letter-spacing:-.04em;color:white}
+#path18{display:block;width:100%;margin:13px 0}#path18 circle{cursor:pointer}
+#slider18{width:100%;accent-color:#ff855c;cursor:pointer;padding:0;margin:16px 0 0}
+#graph18 small{color:#d7d4cb}#graph18 a{color:white}#graph18 p{margin:11px 0}
+#profiles18{flex-wrap:nowrap;justify-content:start;overflow:auto;padding:12px 1px 16px}
+#profiles18 button{white-space:nowrap;font-size:14px}#profiles18 [aria-pressed=true]{background:#2a271e;color:white}
+.xRow{width:100%;display:grid;grid-template-columns:1.6fr 1fr 1fr;text-align:left;border:none;border-radius:0;border-top:1px solid #e6e5df;padding:14px 0;font-size:14px}
+.xRow strong{text-align:right}.xRow b{color:var(--rust)}#ledger18{max-height:535px;overflow:auto}
+#picks18,#stream18{margin-top:16px}#stream18 form{display:flex;gap:6px;margin:12px 0}#stream18 input{min-width:0;flex:1}
+#picks18 p,#stream18 p{font-size:14px;color:#6b685f}.xPair{background:#f4f2ec;padding:12px;margin-top:14px;border-radius:9px}
+@media(max-width:970px){.xGrid{grid-template-columns:1fr}#activity18{padding:16px 12px}#graph18{padding:15px}}
+@media(max-width:660px){#launch18{padding:14px}#launch18 svg{width:110px;height:36px}.xRow{font-size:12px;gap:5px}#ledger18{max-height:none}.xCap{font-size:11px}#graph18 button{padding:5px}#graph18 .xTop{font-size:11px}#activity18 .pPanel{padding:12px}}
+</style><style>
+:root{--paper:#f5f8f7;--line:#dce6e2;--ink:#1e1b12;--ash:#596e6a;--signal:#ac7a36;--mint:#ac7a36;--rust:#b84530;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em}
+button,.btn,input,select,dialog{border-radius:10px}
+button,.btn{transition:background-color .15s,color .15s,border-color .15s}
+button:hover,.btn:hover{background:#edf5f1}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #3eac98;outline-offset:2px}
+header{height:74px;color:var(--ink);background:#fff;border-bottom:1px solid var(--line);gap:clamp(14px,2.3vw,40px);padding:0 max(4%,(100vw - 1370px)/2)}
+header .brand{letter-spacing:-1.45px;font-size:26px;gap:9px}
+.brand svg{width:29px;height:29px}
+header button{display:inline-flex;gap:7px;align-items:center;color:#536764;font-size:14px;font-weight:600;border-radius:0}
+header button.active,header button:hover{color:var(--signal);box-shadow:inset 0 -3px var(--signal)}
+header small.right{letter-spacing:0;font:600 12px inherit;color:#516663;border:1px solid #dce6e2;padding:6px 12px;border-radius:99px;white-space:nowrap}
+header small.right:before{display:none}
+header button:last-of-type{height:40px;border:1px solid var(--line);border-radius:11px;padding:0 12px}
+header button:last-of-type:hover{box-shadow:none;background:#edf5f1}
+@media(min-width:791px) and (max-width:1150px){header small.right{display:none}header button{font-size:13px}header{gap:16px;padding:0 2%}header .brand{margin:0}}
+#pulse,#activity18,#regions,#catalog,main{max-width:1490px;margin:auto;padding:30px 4% 42px}
+#pulse h1{font-size:clamp(32px,3vw,45px);letter-spacing:-.052em}
+h2,#pulse h2{letter-spacing:-.04em}
+.pKicker,.k19,.label{color:#54716a;font:650 11px/1.5 "Segoe UI",sans-serif;letter-spacing:.09em;text-transform:uppercase}
+#pForm{border-radius:14px;padding:5px 5px 5px 16px;box-shadow:0 2px 5px #143a3105;gap:6px}
+#pForm button,#pBrowse,.primary,.buttons .primary{background:#ac7a36;color:white;border-color:#ac7a36;border-radius:10px}
+#pForm button:hover,#pBrowse:hover,.primary:hover,.buttons .primary:hover{background:#065a4d}
+#pChips button,#profiles18 button{border:1px solid #dae6e1;background:white;color:#47645c;font-weight:550}
+#pChips button:hover,#profiles18 button:hover{background:#edf6f1}
+#pChips [aria-pressed=true],#profiles18 [aria-pressed=true]{color:#fff;background:#26231a;border-color:#26231a}
+#launch18{position:relative;display:grid;grid-template-columns:1.5fr 1fr auto;text-align:left;background:linear-gradient(108deg,#0e332e,#135446);padding:22px 28px;border-radius:19px;overflow:hidden;gap:28px}
+#launch18:hover{background:linear-gradient(108deg,#103c34,#14604e)}
+#launch18 .k19{color:#9fd7c5;display:block;margin-bottom:5px}
+#launch18 b{font-size:clamp(20px,1.8vw,27px);letter-spacing:-.038em}
+#launch18 small{color:#c4e0d5;font-size:13px}
+#launch18 strong{display:flex;align-items:center;gap:14px;color:#143f34;background:#e1f8eb;border-radius:40px;padding:12px 19px;font:650 14px "Segoe UI",sans-serif;white-space:nowrap}
+#launch18 svg{width:100%;height:73px;max-width:320px}
+#launch18 .story19{min-width:0}
+.pPanel,#regionDetail,#details16,#stats16>div,#totals,#ledger18,#stream18{border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 12px #152d2404;background:white}
+#pulse .pDark{background:white;color:var(--ink);border-color:var(--line)}
+.pDark .pNumbers b{font-size:clamp(23px,2.2vw,36px)}.pDark .pNumbers>div:nth-child(2) b{color:var(--rust)}
+.pNumbers>div{border-color:var(--line)}
+.pNumbers span,.pLegend,.pAxis,#pReadout,#pulse .pNote,.pSub,.pListing small,#picks18 p,#stream18 p,footer{color:#5b706c}
+.pLegend,.pAxis,.pChart button,.pLocal b,#pulse .pNote,.pNum,#list16 .entry>div,.xRow,#list16 .entry small{font-family:inherit}
+.pChart{background:repeating-linear-gradient(0deg,transparent 0 39px,#e8efec 39px 40px)}
+.pChart button{font-weight:600}
+.pChart i,.pLegend span:before{background:#b9e0d3}
+.pChart i{border-radius:6px 6px 0 0;width:73%}
+.pChart em,.pLegend span+span:before{background:#ac7a36}
+.pChart button:hover,.pChart button[aria-pressed=true]{background:#ebf6f1;color:#0b6a58}
+.pChart button[aria-pressed=true]{outline:2px solid #ac7a36}
+.pAxis{border-color:#cbdfd6}
+.pLocal i{background:#edf3f0}.pLocal em{background:#f28469;border-radius:10px}
+.pLocal b{color:#435b55}
+.pLocal:hover,.pListing:hover,.xRow:hover,#list16 .entry:hover,#areaRows button:hover{background:#f1f8f5}
+.pListing,.pLocal,.xRow{border-color:#e6eeea;border-radius:0}
+.pListing>span:first-child b{font-weight:650}
+.pDrop,.pDrop small{color:#b54130}
+.pWarning{background:#fff5e9;color:#8f4a19;border-radius:10px}
+#picks18 p,#stream18 p{max-width:82ch;line-height:1.6}
+#areaRows button.selected,#list16 .chosen{background:#e6f6ef;box-shadow:inset 3px 0 #ac7a36}
+.tabs{background:#eaf1ee}.tabs button.active{color:#066957}
+#list16{border-radius:16px;overflow:hidden;background:white;border:1px solid var(--line)}
+#list16 .entry{padding:14px 12px}#list16 .entry:last-child{border-bottom:0}
+#stats16>div{padding:16px 20px}
+#totals{background:var(--line)}#regionDetail,#details16{border-radius:18px}
+#catalog .regionTools input,#catalog .regionTools select,.regionTools input,.regionTools select{background:#fff;border-radius:10px}
+#activity18>.xTop{justify-content:flex-start;gap:8px}#activity18>.xTop h2{margin:0 auto 0 0;font-size:30px}
+#activity18>.xTop button{font-weight:600;background:white;color:#175649;font-size:14px}
+#profiles18{scrollbar-width:thin;scrollbar-color:#c4d9d0 transparent;padding:18px 1px 14px;margin-bottom:10px}
+#profiles18 button{border-radius:30px;padding:9px 14px}
+#activity18 .xGrid{align-items:start;gap:20px}
+#state18{color:#526963;font-size:13px;font-weight:550}
+#stream18{margin-top:20px}#stream18 form button{background:#26231a;color:#fff}
+#photos19{margin:24px 0 20px}
+#photos19 h2{margin:0}
+#photos19 .xTop{margin-bottom:12px}
+#photos19 .xTop button{color:#0a715e;border:0;font-weight:650}
+.photoRail19{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.photoRail19 button{background:#fff;overflow:hidden;padding:0;text-align:left;border-radius:17px}
+.photoRail19 .cover19{position:relative;display:block;aspect-ratio:2.15;background:#c8ded6;overflow:hidden}
+.cover19 img{width:100%;height:100%;object-fit:cover;transition:transform .24s ease}
+.photoRail19 button:hover img{transform:scale(1.035)}
+.cover19 em{position:absolute;top:12px;left:12px;background:white;color:#143f34;border-radius:24px;font-size:12px;font-weight:650;font-style:normal;padding:6px 11px}
+.caption19{padding:14px 16px;display:block}.caption19 b{font-size:22px;letter-spacing:-.04em}.caption19 span{display:block;margin-top:4px;font-size:14px}
+.caption19 small{display:block;margin-top:3px;color:#60766e}
+#scrub{background:#f6faf8;border-radius:10px}
+#scrub svg path{stroke-linejoin:round;stroke-linecap:round}
+#launch18:focus-visible{outline-color:#12a58b}
+@media(max-width:850px){#launch18{grid-template-columns:1fr auto;gap:12px;padding:19px}#launch18 .story19{grid-column:1/-1}#launch18 svg{max-width:230px;height:52px}#launch18 strong{font-size:13px;padding:10px 14px}#activity18>.xTop h2{font-size:24px}#activity18>.xTop button{font-size:12px;padding:8px}#activity18>.xTop button:last-child{display:none}.photoRail19{display:flex;scroll-snap-type:x mandatory;overflow:auto;gap:12px;scrollbar-width:none}.photoRail19 button{flex:0 0 min(81%,335px);scroll-snap-align:start}.pNumbers>div{min-width:0}#photos19 .xTop button{font-size:13px;padding:6px 0}#photos19 h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+#activity18 #graph18{background:#fff;color:#1e1b12;border:1px solid #dce6e2;border-radius:20px;padding:clamp(16px,2.2vw,30px);min-width:0;font-variant-numeric:tabular-nums;box-shadow:0 4px 16px #19193205;container-type:inline-size}
+#graph18 .g18top,#graph18 .g18quote,#graph18 .g18switch,#graph18 .g18controls,#graph18 .g18legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#graph18 .g18top{justify-content:space-between}
+#graph18 .g18cap{font:600 11px/1.35 var(--mono);letter-spacing:.1em;color:#ac7a36}
+#graph18 h2{font-size:clamp(19px,2vw,25px);color:#1e1b12;line-height:1.2;letter-spacing:-.035em;margin:6px 0 0}
+#graph18 .g18switch{background:#f1f5f3;padding:3px;gap:1px;border-radius:11px}
+#graph18 .g18switch button,#graph18 .g18controls button{border:none;background:none;padding:8px 12px;color:#50635f;font-size:13px;font-weight:600;line-height:1.2;border-radius:8px}
+#graph18 .g18switch button[aria-pressed=true]{background:white;color:#ac7a36;box-shadow:0 1px 5px #1919321f}
+#graph18 .g18switch button:hover,#graph18 .g18controls button:hover{background:#daeee8;color:#075b4c}
+#graph18 .g18quote{margin:18px 0 0;gap:12px}
+#graph18 #quote18{font:700 clamp(32px,4vw,46px)/1.1 "Segoe UI",sans-serif;letter-spacing:-.055em;color:#1e1b12}
+#shift18{color:#06765f;background:#e5f6ef;border-radius:7px;font-size:14px;padding:5px 9px}
+#shift18:empty{display:none}
+#shift18[data-trend=down]{color:#ac412e;background:#fff0eb}
+#event18,#index18{font-size:13px;color:#526660}
+#graph18 .g18controls{gap:5px;flex-wrap:nowrap}
+#graph18 .g18controls button{font-size:22px;line-height:1;padding:6px 10px}
+#graph18 .g18controls button:disabled{opacity:.35;cursor:default}
+#graph18 #path18{position:relative;height:clamp(180px,21vw,260px);margin:26px 14px 44px 62px;width:auto;touch-action:pan-y;cursor:crosshair}
+#path18:focus-visible{outline:2px solid #ac7a36;outline-offset:8px}
+#path18 *{pointer-events:none}
+#path18 svg{position:absolute;inset:0;width:100%;height:100%}
+.g18grid{position:absolute;width:100%;border-top:1px dashed #dbe6e3}
+.g18grid span,.g18axis span{position:absolute;white-space:nowrap;color:#5b716c;font-size:12px;line-height:1.2}
+.g18grid span{right:calc(100% + 11px);transform:translateY(-55%)}
+.g18axis span{top:calc(100% + 11px);transform:translateX(-50%)}
+.g18axis span.g18tick0{transform:none}.g18axis span.g18tick4{transform:translateX(-100%)}
+.g18dot,#mark18{position:absolute;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:#ac7a36;border:2px solid #fff}
+#mark18{width:15px;height:15px;box-shadow:0 0 0 6px #5146e526}
+#guide18{position:absolute;top:0;bottom:0;border-left:1px dashed #5146e580}
+#graph18 [data-sold=true]{background:#ac7a36}
+#graph18 .g18legend{color:#4a5e58;font-size:12px;gap:14px}
+.g18legend span:before{content:'';display:inline-block;width:8px;height:8px;background:#ac7a36;border-radius:50%;margin-right:6px}
+.g18legend span+span:before{background:#ac7a36}
+#graph18 .g18note{margin:17px 0 6px;padding-top:14px;border-top:1px solid #e1ece7;font-size:14px;font-weight:600}
+#graph18 small{display:block;color:#5b6f69;font-size:12px;line-height:1.55}
+#graph18 small a{color:#ac7a36}
+#ledger18 .xRow[aria-pressed=true]{background:#edf9f4;box-shadow:inset 3px 0 #ac7a36;padding-left:9px;padding-right:5px}
+@container (max-width:515px){
+ .g18axis .g18tick1,.g18axis .g18tick3{display:none}
+ #graph18 .g18switch button{padding:8px 10px}
+ #graph18 .g18quote{gap:6px}
+ #graph18 #shift18{font-size:12px;padding:4px 6px}
+ #graph18 #path18{margin-left:51px;margin-right:9px;height:192px}
+ .g18grid span,.g18axis span{font-size:11px}
+ #graph18 .g18controls{gap:2px}
+ #graph18 .g18controls button{padding:8px}
+ #graph18 .g18legend{gap:8px}
+}
+#mobileNav18,#jump18,#mobileEmpty18{display:none}
+@media(max-width:790px){
+ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+ body{padding-bottom:calc(88px + env(safe-area-inset-bottom));padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-tap-highlight-color:transparent}
+ body>header{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;min-height:calc(62px + env(safe-area-inset-top));height:auto;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 17px 8px;background:#fff;color:#1e1b12;border-bottom:1px solid #e6ece9}
+ body>header>:not(.brand):not(.compareMobile18){display:none}
+ body>header .brand{width:auto;padding:0;margin:0;justify-content:flex-start;gap:8px;font-size:22px;font-weight:750;letter-spacing:-1.1px;color:#1e1b12}
+ body>header .brand svg{width:25px;height:25px}
+ body>header button.compareMobile18{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:6px;background:#f0f6f3;color:#155845;font-size:0;min-height:40px;padding:0 12px;border:1px solid #dae9e2;border-radius:24px;box-shadow:none}
+ body>header button.compareMobile18::before{content:'';width:15px;height:13px;background:linear-gradient(90deg,currentColor 0 42%,transparent 42% 58%,currentColor 58%);border-radius:2px}
+ body>header button.compareMobile18::after{content:'Compare';font:600 13px/1.2 system-ui,sans-serif}
+ #mobileNav18{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px max(4px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));background:#fff;border-top:1px solid #dde6e0;box-shadow:0 -6px 20px #132d2507}
+ #mobileNav18 button{display:flex;flex-direction:column;position:relative;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:56px;border:0;padding:4px 0;background:none;color:#60716f;font:500 clamp(10px,2.8vw,12px)/1.2 system-ui,sans-serif;letter-spacing:-.15px;touch-action:manipulation}
+ #mobileNav18 button[aria-current]{font-weight:700;color:#08765f}
+ #mobileNav18 button[aria-current]::before{content:'';position:absolute;top:1px;background:#e4f5ed;border-radius:20px;width:47px;height:29px;z-index:-1}
+ #mobileNav18 button.hasSaved18::after{content:'';position:absolute;top:5px;left:calc(50% + 7px);width:7px;height:7px;border-radius:50%;background:#ef6547;border:2px solid #fff}
+ #mobileNav18 button:active{background:#ecf5f0}
+ #pulse,#activity18,#regions,#catalog,#homeDesk{padding:18px clamp(12px,4vw,24px);min-width:0}
+ #pulse input[type=search],#stream18 input,#catalog input[type=search],#catalog select,#regions input[type=search],#regions select,dialog input,dialog select{font-size:16px;min-width:0}
+ #profiles18,#pChips,#tape{scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+ #profiles18::-webkit-scrollbar,#pChips::-webkit-scrollbar,#tape::-webkit-scrollbar{display:none}
+ #profiles18>button,#pChips>button,#tape>button{scroll-snap-align:start;min-height:40px}
+ #profiles18>button,#pChips>button{border-radius:24px;flex-shrink:0}
+ #profiles18 [aria-pressed=true],#pChips [aria-pressed=true]{background:#ac7a36;color:white;border-color:#ac7a36}
+ #activity18>.xTop{gap:8px}
+ #activity18>.xTop>button{min-height:40px;padding:7px 12px;font-size:13px}
+ #activity18>.xTop>h2{flex-basis:100%;letter-spacing:-.8px}
+ #activity18 .xGrid,#grid16{grid-template-columns:minmax(0,1fr)}
+ #activity18 .xGrid>*,#grid16>*,#regions .regionGrid>*,#catalog .regionTools>*{min-width:0}
+ #query18{width:100%}
+ #stream18 form button{flex-shrink:0;font-size:14px}
+ #stream18 .xRow,#picks18 .xRow{overflow-wrap:anywhere;min-height:52px}
+ #bar16{display:flex;gap:8px;flex-wrap:wrap}
+ #count16{flex:1 1 100%}
+ #bar16 #jump18,#bar16 #featured16{display:block;flex:1;min-height:42px;padding:8px 6px;color:#095e4e;font-size:13px;border:1px solid #d5e7de;background:#fff;border-radius:10px}
+ #mobileEmpty18{display:block;padding:20px;text-align:center;border-radius:14px;background:#edf5f0;color:#325c4c}
+ #catalog .regionTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+ #catalog .regionTools input[type=search]{grid-column:1/-1}
+ #catalog .regionTools label{font-size:13px;display:flex;align-items:center;gap:4px}
+ #catalog input[type=checkbox]{accent-color:#ac7a36;width:18px;height:18px}
+ #catalog .regionTools :is(input[type=search],select,button),#regions .regionTools :is(button,select,input[type=search]){min-height:44px;width:100%;min-width:0;border-radius:10px}
+ #stats16{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #stats16>div{min-width:0;padding:11px 12px;border-radius:12px}
+ #stats16 .label{font-size:11px;letter-spacing:0}
+ #details16,#list16,#stream18,#regionDetail,#bar16{scroll-margin-top:14px}
+ #details16,#regionDetail,#list16{border-radius:16px}
+ #list16{background:white}
+ #list16 .chosen,#areaRows button.selected{background:#eaf6ef;box-shadow:inset 3px 0 #ac7a36}
+ #list16 .entry{padding:14px 8px;gap:10px}
+ #list16 .name{text-align:left;white-space:normal}
+ #list16 .entry .star{min-width:40px;min-height:44px}
+ #areaRows button{grid-template-columns:minmax(0,1.6fr) 1fr .7fr .8fr;gap:5px;min-height:52px}
+ #areaRows button>div:first-child{overflow-wrap:anywhere}
+ #homeDesk .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #homeDesk .buttons,#details16 .buttons,#summary{flex-wrap:wrap}
+ #details16 .buttons button,#details16 a.btn,#catalog .page16 button,#regionDetail button{min-height:44px}
+ #summary .metric{min-width:0;flex:1 1 90px}
+ dialog{max-width:calc(100vw - 20px);max-height:90dvh}
+}
+@media(max-width:370px){
+ body>header{padding-left:12px;padding-right:12px}
+ body>header .brand{font-size:20px}
+ #stats16 .label{font-size:10px}
+ #catalog .regionTools label{font-size:12px}
+ #areaRows button{font-size:11px}
+}
+</style><style>
+:root{--signal:#ac7a36;--mint:#ac7a36;--ink:#1e1b12;--paper:#fbf8ef;--line:#e7e4db;--ash:#6e6b62;--rust:#ba412f}
+body{background:radial-gradient(ellipse 82% 480px at 12% -80px,#ece9e0,transparent),var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+header,body>header{color:var(--ink);border-color:#eae7de}
+header button{color:#656259}
+header .brand,body>header .brand{color:#1b180f;font-weight:810;letter-spacing:-1.45px}
+header .brand svg{transform:rotate(-6deg)}
+header small.right{color:#68655c;border-color:var(--line)}
+#pulse .pKicker,.k19,.label,#graph18 .g18cap{color:#ac7a36;letter-spacing:.12em}
+#pulse h1{letter-spacing:-.065em;font-weight:790}
+#pChips button,#profiles18 button{color:#57544b;background:#ffffffde;border-color:#e7e4db}
+#pChips button[aria-pressed=true],#profiles18 button[aria-pressed=true],#stream18 form button{color:#fff;background:#242118;border-color:#242118}
+button:hover,.btn:hover,#list16 .entry:hover,#pChips button:hover,#profiles18 button:hover,#areaRows button:hover,.pLocal:hover,.pListing:hover,.xRow:hover{background:#f4f1e8;color:#82561e}
+#pForm button,#pBrowse,.primary,.buttons .primary{background:var(--signal);border-color:var(--signal);color:white}
+#pForm button:hover,#pBrowse:hover,.primary:hover,.buttons .primary:hover{background:#82561e}
+#pForm{border:1px solid #eae7de;box-shadow:0 4px 22px #302b8108}
+#pForm svg{stroke:var(--signal)}
+#pChips{margin:12px 0 19px}
+.pPanel,.pBoard,#stats16>div,#regionDetail,#details16,#activity18 #graph18,#ledger18,#stream18{border-color:#e9e6dd;box-shadow:0 4px 16px #34347005;border-radius:22px}
+.pChart i,.pLegend span:before{background:#d4d1c8}
+.pChart em,.pLegend span+span:before{background:#ac7a36}
+.pChart button:hover,.pChart button[aria-pressed=true]{background:#f5f2e9;color:var(--signal)}
+.pChart button[aria-pressed=true]{outline-color:var(--signal)}
+.pLocal i{background:#f3edf0}.pLocal em{background:#ff8069}
+#photos19 .xTop button,#graph18 small a,#graph18 .g18switch button[aria-pressed=true],.tabs button.active{color:var(--signal)}
+#ledger18 .xRow[aria-pressed=true],#list16 .chosen,#areaRows button.selected{background:#f5f2e9;box-shadow:inset 3px 0 var(--signal)}
+#graph18 .g18switch,.tabs,#scrub{background:#f8f5ec}
+#graph18 .g18switch button:hover,#graph18 .g18controls button:hover{background:#f3f0e7;color:#82561e}
+.g18dot,#mark18,.g18legend span:before{background:var(--signal)}
+#mark18{box-shadow:0 0 0 6px #5146e526}
+#guide18{border-color:#5146e588}
+#graph18 [data-sold=true],.g18legend span+span:before{background:#ef7856}
+#path18:focus-visible,button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline-color:#ac7a36}
+#activity18>.xTop button,#state18,.caption19 small,#pulse .pNote,#pReadout,.pLegend,.pAxis,.pNumbers span,.pSub,.pListing small,#picks18 p,#stream18 p,footer{color:#6d6a61}
+#activity18 .xGrid{align-items:start}
+#graph18 .g18top h2 .address19{padding:0;border:0;letter-spacing:inherit;font:inherit;color:var(--ink);text-align:left;background:transparent}
+.address19 span{color:var(--signal)}
+#graph18 #path18 svg path[stroke]{stroke-dasharray:320;animation:draw19 .75s ease-out both}
+@keyframes draw19{from{stroke-dashoffset:320}to{stroke-dashoffset:0}}
+#eventData19{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:15px 0 10px}
+#eventData19 div{padding:9px 6px;border-radius:11px;background:#faf7ee;text-align:center}
+#eventData19 span{display:block;font-size:11px;color:#6e6b62}
+#eventData19 b{font-size:clamp(13px,1.2vw,17px);letter-spacing:-.04em}
+.actions19{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.actions19 button,#graph18 .actions19 button{font:600 13px/1.3 inherit;font-family:inherit;font-size:13px;font-weight:650;padding:11px 14px;border:1px solid #e4e1d8;background:#f5f2e9;color:#82561e;border-radius:12px}
+.actions19 button:first-child,#graph18 .actions19 button:first-child{color:white;background:var(--signal);border-color:var(--signal)}
+.actions19 button:hover,#graph18 .actions19 button:hover{color:white;background:#82561e}
+#signalsHost19{margin:20px 0}
+.duo19{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:0 0 20px}
+#spotlight19{display:grid;min-width:0}
+.feature19,#launch18{isolation:isolate;position:relative;min-height:246px;text-align:left;padding:24px;overflow:hidden;border:none;border-radius:24px;color:white}
+.feature19{background:#1e1b12;display:flex;flex-direction:column;align-items:start;justify-content:space-between}
+.feature19:after,.feature19 img{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.feature19 img{object-fit:cover;transition:transform .55s cubic-bezier(.22,.68,.4,1)}
+.feature19:hover img{transform:scale(1.045)}
+.feature19:after{content:"";background:linear-gradient(0deg,#0f0d28e8,transparent 82%)}
+.storyCap19{font-size:12px;font-weight:650;background:#17162bbf;color:white;backdrop-filter:blur(12px);padding:8px 13px;border-radius:30px}
+.storyFoot19{display:grid;gap:2px;font-size:14px}
+.eyebrow19{font-size:11px;font-weight:750;letter-spacing:.135em;color:#ffbaa8}
+.storyFoot19 strong{font-size:clamp(32px,3.2vw,46px);line-height:1.1;letter-spacing:-.055em}
+.go19{position:absolute;right:20px;bottom:22px;width:43px;height:43px;border-radius:50%;background:white;color:var(--ink);font-size:22px;text-align:center;line-height:43px}
+#launch18,#launch18:hover{margin:0;background:radial-gradient(ellipse at 95% 120%,#908d84 0%,transparent 59%),linear-gradient(115deg,#29261d,#ac7a36);display:grid;grid-template-columns:auto 1fr;align-content:space-between;gap:15px}
+#launch18 .story19{grid-column:1/-1}
+#launch18 b{font-size:clamp(23px,2.3vw,35px);line-height:1.15;letter-spacing:-.052em}
+#launch18 small,#launch18 .k19{color:#f0ede4}
+#launch18 strong{grid-column:1;grid-row:2;color:#2a271e;background:#fff;padding:12px 16px}
+#launch18 svg{grid-column:2;grid-row:2;max-width:230px;justify-self:end;transition:transform .3s}
+#launch18:hover svg{transform:translateY(-4px)}
+#property19{padding:0;border-radius:25px;width:min(640px,96vw);max-height:90dvh;overscroll-behavior:contain;background:white;box-shadow:0 15px 60px #19193236}
+#property19::backdrop{background:#15142b99;backdrop-filter:blur(5px)}
+#property19[open]{animation:switch19 .32s cubic-bezier(.16,.9,.33,1)}
+@keyframes switch19{from{opacity:.4;transform:translateY(39px)}to{opacity:1;transform:translateY(0)}}
+body:has(#property19[open]){overflow:hidden}
+.sheetTop19{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:12px 21px;background:#fffffff5;border-bottom:1px solid var(--line)}
+.sheetTop19 strong{font-size:20px;letter-spacing:-1px}
+.sheetTop19 button{background:#f4f1e8;border:0;border-radius:50%;padding:0;width:39px;height:39px;font-size:23px}
+.sheetBody19{padding:19px 22px calc(24px + env(safe-area-inset-bottom))}
+.sheetBody19 h2{font-size:26px;line-height:1.12;letter-spacing:-.05em;margin:0 0 6px}
+.quote19{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
+.quote19 strong{font-size:32px;letter-spacing:-.05em}
+.quote19 span,.meta19{color:#6c6960;font-size:14px}
+.sheetTabs19{display:flex;margin:19px 0 14px;background:#f5f2e9;border-radius:13px;padding:4px}
+.sheetTabs19 button{flex:1;border:0;border-radius:10px;font-size:14px;font-weight:600;padding:11px 3px}
+.sheetTabs19 button[aria-pressed=true]{background:#fff;color:#82561e;box-shadow:0 2px 6px #19193211}
+.sheetPhoto19{display:flex;overflow:auto;gap:10px;scroll-snap-type:x mandatory}
+.sheetPhoto19 img{width:88%;flex-shrink:0;scroll-snap-align:start;border-radius:15px;aspect-ratio:1.7;object-fit:cover}
+.external19{display:flex;gap:20px;margin-top:18px;color:#82561e;font-weight:650;font-size:14px}
+@media(max-width:790px){
+body>header button.compareMobile18{background:#f2efe6;color:#82561e}
+body>header{border:0;background:transparent;padding-bottom:8px}
+#pulse{padding-top:6px}
+#pulse h1{font-size:38px}
+#pForm{padding:3px 4px 3px 12px}
+#pChips{margin:11px 0 14px}
+.duo19{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;margin:0 -14px 17px;padding:0 14px;scroll-padding-left:14px}
+#spotlight19,#launch18{flex:0 0 89%;scroll-snap-align:start;min-width:0}
+.feature19,#launch18{min-height:239px;padding:18px;border-radius:23px}
+#launch18{grid-template-columns:1fr 1fr;gap:8px}
+#launch18 b{font-size:26px}
+#launch18 strong{padding:11px 13px}
+#launch18 svg{width:100%;height:50px}
+.storyFoot19{font-size:12px}
+.go19{width:35px;height:35px;line-height:35px;right:14px;bottom:20px}
+#mobileNav18{left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));background:#1a1833f5;color:white;border-radius:25px;border:1px solid #ffffff28;padding:5px 4px;box-shadow:0 8px 30px #1411292e;backdrop-filter:blur(17px)}
+#mobileNav18 button{color:#d0cdc4;gap:3px;min-height:53px}
+#mobileNav18 button[aria-current]{color:white}
+#mobileNav18 button[aria-current]::before{background:#ac7a36;height:28px;width:44px}
+#mobileNav18 button:active{transform:scale(.91);background:transparent}
+#mobileNav18 button.hasSaved18::after{border-color:#232017}
+#eventData19{gap:4px}
+#eventData19 div{padding:9px 1px}
+#eventData19 span{font-size:10px}
+#eventData19 b{font-size:12px}
+#graph18 .actions19 button,.actions19 button{flex:1;padding:11px 3px;font-size:12px}
+#property19{margin:auto 0 0;width:100%;max-width:none;max-height:89dvh;border-radius:25px 25px 0 0}
+.sheetBody19{padding:17px 16px calc(24px + env(safe-area-inset-bottom))}
+.sheetTabs19 button{font-size:13px}
+#property19 input{min-width:0;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.nb19{container-type:inline-size;background:#fff;border:1px solid #eae7de;border-radius:21px;color:#1e1b12;padding:clamp(15px,2vw,24px);margin:18px 0;min-width:0;line-height:1.45;text-align:left}
+.nb19 .nb19heading,.nb19 .nb19row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nb19 .nb19heading h2{margin:0;font-size:21px;letter-spacing:-.04em}
+.nb19 a{display:inline-block;color:#ac7a36;text-decoration:none;font-weight:600;font-size:14px}
+.nb19 a:hover{text-decoration:underline}
+.nb19 .nb19heading>a,.nb19 .nb19row>b,.nb19 .nb19row>a.nb19route{white-space:nowrap;font-size:13px}
+.nb19 p,.nb19 .nb19row span,.nb19>small{color:#69665d;display:block;font-size:13px;line-height:1.45;margin:4px 0 0}
+.nb19 .nb19links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.nb19 .nb19links a{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 4px;background:#f5f2e9;border-radius:13px;font-size:13px;transition:transform .15s ease,background .15s}
+.nb19 .nb19links a:hover{background:#e9e6dd;transform:translateY(-2px);text-decoration:none}
+.nb19 .nb19links svg{flex:none}
+.nb19 .nb19row{padding:12px 0;border-top:1px solid #f1eee5}
+.nb19 .nb19row div small{display:block;color:#bb4c3a;font:700 10px/1.7 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.nb19 .nb19row div a{color:#1e1b12;font-size:15px}
+.nb19 .nb19row div span{margin:1px 0 0}
+.nb19 .nb19route{background:#f5f5fa;border-radius:10px;padding:10px}
+.nb19 .nb19schools{margin:8px 0 12px}
+.nb19 .nb19schools summary{font-size:16px;font-weight:650;cursor:pointer;padding:10px 0}
+.nb19 .nb19schools p a{font-size:inherit}
+.nb19 .nb19schools .nb19row a{color:#3e3b32}
+.nb19>small{font-size:12px}
+@container(max-width:490px){.nb19 .nb19links a{flex-direction:column;font-size:12px;gap:5px}.nb19 .nb19links{gap:5px}.nb19 .nb19heading h2{font-size:18px}}
+@container(max-width:300px){.nb19 .nb19links{grid-template-columns:repeat(2,minmax(0,1fr))}.nb19 .nb19heading{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.nb19 .nb19links a:hover{transform:none}}
+.s19{background:linear-gradient(105deg,#f3f0e7,#fefbf2 58%,#fff);border:1px solid #e2dfd6;border-radius:22px;padding:22px;margin:20px 0;color:#1e1b12;container-type:inline-size}
+.s19head,.s19 form,.s19 label,.s19 label span,.s19summary,.s19tabs,.s19bottom,.s19pager,.s19price,.s19detail{display:flex;align-items:center;gap:10px}
+.s19head,.s19bottom,.s19price,.s19detail{justify-content:space-between}
+.s19head,.s19bottom{flex-wrap:wrap}
+.s19head{margin-bottom:15px}
+.s19 h2{margin:0}
+.s19 form{gap:6px}
+.s19 label{font-size:13px;font-weight:600}
+.s19 label span{background:white;border:1px solid #d6d3ca;border-radius:11px;padding-left:10px;gap:0}
+.s19 input{padding:8px 3px;border:0;width:112px;min-width:0;font-size:16px;font-weight:600}
+.s19 form button{border:0;background:#ac7a36;color:white;font-weight:600;font-size:14px;min-height:42px}
+.s19results{display:grid;grid-template-columns:minmax(154px,20%) minmax(0,1fr);gap:21px}
+.s19summary{flex-direction:column;justify-content:center;text-align:center}
+.s19summary strong,.s19summary span{display:block}
+.s19summary strong{font-size:17px;letter-spacing:-.03em}
+.s19summary span,.s19 small,.s19cards p{font-size:12px;line-height:1.45;color:#5e5b52}
+.s19ring{width:118px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ac7a36 var(--s19ratio),#e0ddd4 0);flex-shrink:0}
+.s19ring b{width:82%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#f7f4eb;font-size:24px;letter-spacing:-.05em}
+.s19tabs{gap:6px}
+.s19tabs button{background:transparent;border:1px solid #e0ddd4;color:#49463d;font-size:13px;font-weight:600;padding:9px 12px;border-radius:12px;min-height:42px}
+.s19tabs button[aria-pressed=true]{background:#242118;color:white;border-color:#242118}
+.s19tabs b{margin-left:4px}
+.s19cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+.s19cards p{grid-column:1/-1;font-size:14px}
+.s19 .s19card{display:grid;text-align:left;background:#fff;border:1px solid #e5e2d9;border-radius:15px;padding:14px;min-width:0;overflow-wrap:anywhere;gap:3px}
+.s19 .s19card:hover{border-color:#ac7a36;box-shadow:0 6px 14px #2920770d}
+.s19card b{font-size:14px}
+.s19price{font-weight:750;font-size:19px;letter-spacing:-.035em;flex-wrap:wrap;margin-bottom:6px;gap:4px}
+.s19price span{font-size:12px;color:#af3827;background:#fff0eb;letter-spacing:0;border-radius:8px;padding:3px 6px}
+.s19detail{font-weight:600;color:#ac7a36;font-size:12px;margin-top:7px}
+.s19detail i{font-size:16px;font-style:normal}
+.s19bottom small{flex:1 1 240px}
+.s19pager{font-size:12px;white-space:nowrap}
+.s19pager button{padding:7px 11px;background:#fff;font-size:16px;border:1px solid #e1ded5}
+.s19pager button:disabled{opacity:.4}
+@container (max-width:870px){
+ .s19results{grid-template-columns:minmax(0,1fr);gap:13px}
+ .s19summary{flex-direction:row;text-align:left;justify-content:flex-start}
+ .s19ring{width:78px}.s19ring b{font-size:17px}
+}
+@container (max-width:625px){
+ .s19cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain}
+ .s19 .s19card{flex:0 0 min(87%,280px);scroll-snap-align:start}
+ .s19tabs button{font-size:12px;padding:7px 5px;flex:1;min-height:44px}
+ .s19pager button{min-height:44px;min-width:44px}
+ .s19head{gap:12px}
+ .s19 form{max-width:100%}.s19 label{min-width:0;gap:6px}.s19 label span{min-width:0;flex:1}
+ .s19 input{width:100%;max-width:120px}.s19 form button{padding:9px 12px}
+}
+@media(max-width:790px){.s19{padding:15px}}
+.m19{container-type:inline-size;position:relative;min-width:0;margin:14px 0;background:#fff;color:#1e1b12;padding:clamp(14px,2vw,22px);border:1px solid #e8e5dc;border-radius:20px;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+.m19 .m19-head,.m19 .m19-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.m19 .m19-head>b{font-size:18px;letter-spacing:-.04em}
+.m19 .m19-head>div{display:flex;gap:2px;padding:3px;border-radius:12px;background:#f4f1e8}
+.m19 .m19-head button,.m19 .m19-reset{border:none;border-radius:10px;font:600 13px/1.2 system-ui,sans-serif;padding:11px 13px;color:#4d4a41;background:none;min-height:38px}
+.m19 .m19-head button[aria-pressed=true]{background:#ac7a36;color:white;box-shadow:0 2px 6px #3526a52b}
+.m19 .m19-out{padding:16px 0 8px}
+.m19 .m19-k{font-size:12px;letter-spacing:.02em;font-weight:600;color:#5c5950}
+.m19 .m19-big{display:block;font-size:clamp(30px,10cqi,42px);line-height:1.2;letter-spacing:-.055em;overflow-wrap:anywhere}
+.m19 .m19-loss{color:#bd412c}
+.m19 .m19-sub{font-size:13px;font-weight:600;color:#ac7a36}
+.m19 .m19-strip{display:flex;overflow:hidden;background:#f4f1e8;border-radius:16px;height:10px;margin:18px 0 11px}
+.m19 .m19-line{font-size:13px;padding:4px 0}
+.m19 .m19-line span{color:#56534a}
+.m19 .m19-line:not(.m19-sum) span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%}
+.m19 .m19-strip i:first-child,.m19 .m19-strip+.m19-line span:before{background:#ac7a36}
+.m19 .m19-strip i:nth-child(2),.m19 .m19-strip+.m19-line+.m19-line span:before{background:#ff8268}
+.m19 .m19-strip i:last-child,.m19 .m19-strip+.m19-line+.m19-line+.m19-line span:before{background:#b8b5ac}
+.m19 .m19-sum{border-top:1px solid #f2efe6;padding-top:9px;margin-top:6px}
+.m19 .m19-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px;margin:6px 0 14px}
+.m19 .m19-grid[hidden]{display:none}
+.m19 .m19-grid label{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:5px;font-size:12px;font-weight:550;color:#4c4940;line-height:1.3}
+.m19 .m19-grid input{border:1px solid #e0ddd4;padding:10px 9px;border-radius:10px;width:100%;min-width:0;font-size:16px;min-height:44px;background:#fafaff;color:#1e1b12}
+.m19 .m19-grid input:invalid{border-color:#d25844}
+.m19 .m19-disclose{font-size:12px;line-height:1.5;color:#656259;margin:5px 0 9px}
+.m19 details{border-top:1px solid #f0ede4;margin-top:12px}
+.m19 details summary{padding:14px 0 2px;cursor:pointer;color:#ac7a36;font-size:14px;font-weight:650;min-height:40px}
+.m19 details[open] summary{padding-bottom:10px}
+.m19 button.m19-reset{background:#f5f2e9;color:#82561e;margin-top:6px}
+@container (min-width:560px){.m19 .m19-grid:not(.m19-rental){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:270px){.m19 .m19-head>div{width:100%}.m19 .m19-head button{flex:1}}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .feature19 img{animation:float19 linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  @keyframes float19{from{transform:scale(1.12) translateY(-4%)}to{transform:scale(1.12) translateY(4%)}}
+  .pListing,.s19card{animation:rise19 linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes rise19{from{opacity:.55;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ }
+}
+@media(max-width:790px){.duo19{scrollbar-width:none}.duo19::-webkit-scrollbar{display:none}#pulse #pForm{min-width:0}.pNumbers b{overflow-wrap:anywhere}.sheetPhoto19{scrollbar-width:none}}
+.g20,.g20missing{min-width:0;margin:14px 0;max-width:100%}
+.g20missing{font-size:13px;line-height:1.4;color:var(--ash);padding:10px 0}
+.g20scene{isolation:isolate;overflow:hidden;position:relative;aspect-ratio:1.55;border-radius:17px;background:#191a21;color:#fff;touch-action:pan-y pinch-zoom}
+.g20 button,.g20viewer .g20bar button{display:grid;place-items:center;box-sizing:border-box;min-width:0;margin:0;padding:0;border:0;background:transparent;color:inherit;line-height:1;box-shadow:none;cursor:pointer}
+.g20 button:focus-visible,.g20viewer .g20bar button:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.g20scene .g20main,.g20scene .g20main:hover{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:#191a21;cursor:zoom-in}
+.g20 img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.g20main img{position:absolute;inset:0}
+.g20scene .g20prev,.g20scene .g20next,.g20zoom,.g20count{display:grid;place-items:center;position:absolute;z-index:1;background:#11121bbf;backdrop-filter:blur(8px);border-radius:99px;color:#fff}
+.g20scene .g20prev,.g20scene .g20next{width:42px;height:42px;top:calc(50% - 21px)}
+.g20prev,.g20count{left:10px}.g20next,.g20zoom{right:10px}
+.g20scene .g20prev:hover,.g20scene .g20next:hover,.g20main:hover .g20zoom{background:#11121bee;color:#fff}
+.g20zoom{width:36px;height:36px;bottom:10px}
+.g20count{bottom:10px;font:600 12px/1.2 system-ui;font-variant-numeric:tabular-nums;padding:7px 11px;pointer-events:none}
+.g20thumbs{position:relative;display:flex;gap:7px;padding:4px 3px;overflow-x:auto;margin-top:6px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.g20thumbs button{flex:0 0 clamp(57px,18%,96px);aspect-ratio:1.32;overflow:hidden;border-radius:10px;opacity:.7}
+.g20thumbs button img{min-height:0}
+.g20thumbs button:hover,.g20thumbs button[aria-pressed=true]{opacity:1}
+.g20thumbs button[aria-pressed=true]{outline:2px solid var(--signal);outline-offset:1px}
+.g20credit{font:500 11px/1.4 system-ui;color:var(--ash);margin-top:5px;overflow-wrap:anywhere}
+.g20credit a{color:inherit;text-decoration:none}.g20credit a:hover{text-decoration:underline}
+body:has(.g20viewer[open]){overflow:hidden}
+dialog.g20viewer[open]{position:fixed;inset:0;margin:0;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;background:#0a0b11;color:#fff;border:0;border-radius:0;padding:calc(14px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.g20viewer::backdrop{background:#0a0b11}
+.g20bar{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.g20bar b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g20viewer .g20bar button{flex:none;width:44px;height:44px;font:normal 27px/1 system-ui;background:#ffffff20;border-radius:50%}
+.g20viewer .g20bar button:hover{color:#fff;background:#ffffff36}
+.g20viewer .g20{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:center;margin:0}
+.g20viewer .g20scene{flex:1;min-height:0;aspect-ratio:auto}
+.g20viewer .g20main,.g20viewer .g20main:hover{cursor:zoom-out;background:#0a0b11}
+.g20viewer .g20main img{object-fit:contain}
+.g20viewer .g20zoom{display:none}
+.g20viewer .g20thumbs{align-self:center;max-width:100%;flex:none}
+.g20viewer .g20thumbs button{flex-basis:76px;height:54px}
+.g20viewer .g20credit,.g20viewer .g20missing{color:#c5c6d3;text-align:center}
+.g20viewer .g20credit{flex:none}
+@media(max-width:480px){.g20scene{aspect-ratio:1.38}.g20thumbs button{min-height:44px}.g20scene .g20prev,.g20scene .g20next{width:44px;height:44px}.g20viewer .g20thumbs button{flex-basis:62px;height:46px}}
+@media(prefers-reduced-motion:no-preference){.g20thumbs button{transition:opacity .18s}.g20viewer[open]{animation:g20in .18s ease-out}@keyframes g20in{from{opacity:.4;transform:scale(.985)}}}
+:root{--paper:#f6f4ee;--ink:#26261f;--ash:#69675c;--line:#ddd9cc;--signal:#876329;--mint:#886425;--serif:Georgia,'Times New Roman',serif}
+body{background:var(--paper);overflow-x:clip}
+body>header .brand,.sheetTop19 strong{font:normal 28px var(--serif);letter-spacing:-1px}
+body>header .brand svg{transform:none;fill:currentColor}
+body:has(#pulse:not([hidden]))>header{position:absolute;inset:0 0 auto;z-index:6;color:white;background:transparent;border-bottom:1px solid #ffffff35}
+body:has(#pulse:not([hidden]))>header :is(.brand,button,small.right){color:#fff;background:transparent;border-color:#ffffff56}
+body:has(#pulse:not([hidden]))>header button:is(:hover,.active){box-shadow:inset 0 -2px #edd4a3}
+@media(min-width:980px){body>header{gap:2.2vw}body>header button,body>header small.right{font:500 11px system-ui;letter-spacing:.12em;text-transform:uppercase}body>header .brand{margin-right:3vw}}
+#pulse{padding-top:0}
+#cover20{margin:0 calc(50% - 50vw) 38px;position:relative;isolation:isolate;background:#302d25;color:white;min-height:clamp(570px,78svh,850px);padding:95px max(6vw,calc(50vw - 680px)) 0;display:flex;flex-direction:column;justify-content:center}
+#cover20:before,.coverImage20{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.coverImage20{filter:saturate(.74) sepia(.16)}
+#cover20:before{content:'';background:linear-gradient(90deg,#16140fba,transparent 83%),linear-gradient(#120f0b91,transparent 40%,#15130f21 58%,#16130ded);z-index:-1}
+.intro20{margin:auto 0;padding:36px 0 52px}
+#cover20 h1{color:white;font:400 clamp(76px,8.3vw,148px)/.91 var(--serif);letter-spacing:-.058em;margin:26px 0 40px}
+#cover20 i{color:#efdcc0;font-weight:normal}
+.mark20,.strip20 small,.grid20 small{display:block;font:500 10px/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase}
+.mark20:before{content:'';display:inline-block;width:46px;height:1px;background:#d4b57b;vertical-align:middle;margin-right:12px}
+.cta20,.arrows20,.strip20{display:flex;align-items:center;gap:12px}
+#cover20 button{min-height:46px;font:500 14px system-ui;background:none;color:white;border:none;padding:0 15px;border-radius:3px}
+#cover20 .cta20 button:first-child{background:#ecdfc9;color:#252219;padding:0 24px}
+.strip20{border-top:1px solid #ffffff66;padding:24px 0 32px;gap:6vw;font:400 clamp(19px,1.75vw,30px) var(--serif);letter-spacing:-.035em}
+.strip20 small{color:#e6d9c2;margin-bottom:6px}
+.arrows20{margin-left:auto}
+#cover20 .arrows20 button{width:46px;height:46px;border:1px solid #fff9;border-radius:50%;padding:0;font-size:21px}
+#cover20 button:hover{background:#ffffff24}
+#cover20 .cta20 button:first-child:hover{background:white}
+#pulse #pTitle,.sheetBody19 h2,#catalog h2{font:normal clamp(34px,4vw,58px)/1.08 var(--serif);letter-spacing:-.045em}
+.pPanel,#graph18,#ledger18,#property19,.g20scene{border-radius:9px}
+#collection20,#property19{background:#faf8f1;border:1px solid var(--line);color:var(--ink)}
+#collection20{width:min(1120px,96vw);padding:0;max-height:90dvh;border-radius:10px;overscroll-behavior:contain}
+body:has(#collection20[open]){overflow:hidden}
+#collection20::backdrop{background:#18160ec9}
+.sheetTop19{background:#faf8f1}
+.grid20,.sheetBody19{background-image:linear-gradient(#957a4610 1px,transparent 1px),linear-gradient(90deg,#957a4610 1px,transparent 1px);background-size:26px 26px}
+.grid20{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:26px 16px;padding:20px}
+.grid20 button{display:block;min-width:0;background:none;border:0;border-radius:0;text-align:left;padding:0 0 14px;border-bottom:1px solid #c9b99c;color:var(--ink)}
+.grid20 span{position:relative;display:block;aspect-ratio:1.6;overflow:hidden;margin-bottom:15px;background:#eee8da}
+.grid20 img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.grid20 button:hover img{transform:scale(1.05)}
+.grid20 em{position:absolute;right:9px;bottom:9px;color:white;background:#1c1a14da;font:12px system-ui;padding:5px 9px}
+.grid20 small,.sheetBody19 .meta19{color:#75603c}
+.grid20 b{display:block;font:24px var(--serif);margin:5px 0}
+.sheetBody19 h2{font-size:36px}
+.sheetBody19 .g20scene{outline:1px solid #ac966c;outline-offset:4px;margin-top:22px}
+.sheetBody19 .quote19{border-top:1px solid #bba988;padding-top:12px}
+.sheetBody19 .quote19:before{content:'+';font:18px var(--mono);color:#886425}
+@media(max-width:790px){
+#cover20{min-height:max(560px,77svh);padding:calc(70px + env(safe-area-inset-top)) 22px 0;margin-bottom:24px}
+#cover20 h1{font-size:clamp(55px,16.6vw,90px);margin:22px 0 30px}
+#cover20 .cta20 button{font-size:13px;padding:0 5px}
+#cover20 .cta20 button:first-child{padding:0 14px}
+.cta20{gap:8px;flex-wrap:wrap}
+.strip20{display:grid;grid-template-columns:1.4fr 1fr;gap:17px 10px;font-size:18px;padding:19px 0 25px}
+.strip20 small{font-size:9px}
+.arrows20{position:absolute;top:calc(88px + env(safe-area-inset-top));right:19px;gap:7px}
+#cover20 .arrows20 button{background:#19160e52;width:44px;height:44px;min-height:44px}
+.intro20{padding:80px 0 36px}
+.sheetBody19 h2{font-size:30px}
+.sheetTop19 strong{font-size:23px}
+}
+@media(prefers-reduced-motion:no-preference){.coverImage20{animation:show20 .6s ease-out}@keyframes show20{from{opacity:.45}}}
+.reason21,.filters21{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reason21{justify-content:space-between;padding:0 0 13px;color:#ffe8c3}
+.reason21 span{font:italic 22px Georgia,serif;text-shadow:0 1px 5px #000}
+.reason21 small{font:10px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:white}
+.filters21{padding:18px 20px 6px}
+.filters21 button{background:transparent;padding:10px 14px;border-radius:40px;border:1px solid #cec4ae;font-size:13px;min-height:44px}
+.filters21 button[aria-pressed=true]{background:#363329;color:#fff}
+.caption21{font-size:13px;color:#635e50;margin:8px 20px 16px;max-width:74ch}
+.grid20 strong{display:block;color:#805620;font:italic 17px Georgia,serif;margin-top:8px}
+#cover20:before{background:linear-gradient(90deg,#16140fba,transparent 83%),linear-gradient(#120f0b91,transparent 40%,#15130f51 58%,#16130dfa)}
+@media(max-width:790px){.reason21 span{font-size:19px}.reason21 small{font-size:9px}.filters21{display:grid;grid-template-columns:1fr 1fr;padding:12px}.filters21 button{padding:6px;font-size:12px}.intro20{padding-bottom:28px}}
+html{scrollbar-width:thin}
+</style><style>/* Keep the active photograph inside its native frame, independent of viewport width. */
+#cover20{--photoW:min(77vw,1600px);--photoH:clamp(500px,69svh,865px);--edge:max(5vw,calc((100vw - 1540px)/2));background:#24251f;padding:0 var(--edge);justify-content:flex-start;overflow:hidden;min-height:0}
+#cover20 .coverImage20{animation:none;filter:none;inset:0 max(0px,calc((100vw - 2020px)/2)) auto auto;width:var(--photoW);height:min(var(--photoH),var(--sourceHeight27,850px));object-fit:cover;object-position:50% 50%;z-index:-2}
+#cover20:before{inset:0 max(0px,calc((100vw - 2020px)/2)) auto auto;width:var(--photoW);height:var(--photoH);background:linear-gradient(90deg,#24251f 0%,#24251fe6 6%,#24251f70 24%,transparent 43%),linear-gradient(#100f0ca8,transparent 24%,transparent 84%,#24251f 100%)}
+#cover20 .intro20{height:var(--photoH);margin:0;padding:72px 0 42px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#cover20 h1{font-size:clamp(70px,min(7.46vw,14svh),135px);margin:24px 0 36px}
+#cover20 .strip20{gap:clamp(20px,5vw,90px);padding:23px 0 32px;align-items:center}
+#cover20 .strip20>div:first-child{min-width:23%}
+#cover20 .reason21{padding:8px 0 16px;min-height:54px}
+#cover20 .arrows20{gap:9px}
+#cover20 .arrows20 button{display:grid;place-items:center;line-height:1;border-color:#ffefd080}
+#cover20 .arrows20 button:hover,#cover20 .arrows20 button:focus-visible{background:#f8e9cd;color:#302419}
+#heroMissing27{margin-top:20px;font:13px system-ui}
+@media(min-width:2021px){#cover20:before{box-shadow:inset -80px 0 55px -42px #24251f}}
+@media(max-width:1100px){#cover20 .strip20{gap:2.7vw;font-size:19px}#cover20 .arrows20{gap:6px}#cover20 .intro20 .cta20{gap:1px}#cover20 .cta20 button{font-size:13px}#cover20 .cta20 button:first-child{padding:0 15px}}
+@media(max-width:790px){
+ #cover20{--photoW:100%;--photoH:clamp(244px,71vw,436px);--edge:5vw;padding-top:calc(61px + env(safe-area-inset-top))}
+ #cover20 .coverImage20,#cover20:before{top:calc(61px + env(safe-area-inset-top))}
+ #cover20:before{background:linear-gradient(transparent 68%,#24251f)}
+ #cover20 .intro20{height:auto;padding:calc(var(--photoH) - 18px) 0 12px;margin:0}
+ #cover20 .mark20{font-size:9px;letter-spacing:.1em;max-width:calc(100% - 141px);min-height:42px;display:flex;align-items:center}
+ #cover20 .mark20:before{width:19px;margin-right:7px;flex:none}
+ #cover20 h1{font-size:clamp(49px,14.1vw,77px);margin:13px 0 18px;line-height:.96}
+ #cover20 .arrows20{position:absolute;inset:calc(var(--photoH) + 42px + env(safe-area-inset-top)) var(--edge) auto auto;gap:5px}
+ #cover20 .arrows20 button{height:42px;min-height:42px;width:42px}
+ #cover20 .reason21{padding:9px 0 16px;gap:8px}
+ #cover20 .reason21 span{font-size:17px}
+ #cover20 .strip20{display:grid;grid-template-columns:1.5fr 1fr;font-size:18px;padding:17px 0 24px;gap:16px}
+ #cover20 .cta20{display:flex;width:100%;justify-content:space-between;max-width:335px}
+ #cover20 .cta20 button{font-size:13px}
+ #cover20 .intro20 .cta20 button:first-child{padding:0 17px}
+}
+@media(max-width:360px){#cover20 .cta20 button{font-size:12px}#cover20 .arrows20{gap:2px}#cover20 .mark20:before{display:none}}
+#photoCredit27{color:inherit;text-decoration:underline;text-underline-offset:3px} #cover20 .reason21 small{line-height:1.65} #cover20 button:focus-visible,#photoCredit27:focus-visible{outline:2px solid #fff1be;outline-offset:4px}
+</style><style>
+</style></head>
+<body>
 <dialog id="arrival" data-porch="loading" aria-labelledby="hello22" open>
  <img hidden id="alpine" src="alpine.png" alt=""><img hidden id="forestF" src="pines.png" alt=""><img hidden id="walnut28" src="walnut.png" alt=""><img hidden id="hearth27" alt="" src="hearth.png"><img hidden id="vista26" src="vista.png" alt=""><img hidden id="materials25" src="materials.png" alt=""><div id="lens24"><div id="stage24"><img id="room22" src="foyer.png" alt="" draggable="false" fetchpriority="low"><canvas id="soffit24" aria-hidden="true"></canvas><canvas id="floor24" aria-hidden="true"></canvas></div></div>
  <div id="shade23"></div>
@@ -33,12 +765,1199 @@
  document.getElementById('skip22').onclick=()=>{box.dataset.queued='skip';box.close()}
 })()
 </script>
-<main id="cover20">
-<header><strong>Elsewhere</strong><a href="#activity">Compare homes ↓</a><a href="https://github.com/HelmutLangDenim/Elsewhere">GitHub ↗</a></header>
-<div class="intro20"><small>Colorado &nbsp; / &nbsp; Interactive prototype</small><h1>Colorado,<br><i>up close.</i></h1><p>Three fictional homes. Six months of asking prices.</p></div>
-</main>
-<section id="activity"><div class="title"><h2>Market pulse</h2><button id="filter" aria-pressed="false">Saved (0)</button></div>
-<div id="homes"></div>
-<article id="detail" aria-live="polite"></article>
-<footer>Fictional data · Concept imagery · No live MLS feed &nbsp; / &nbsp; <a href="./">Replay entrance ↗</a></footer></section>
-<script src="market.js"></script><script src="entrance.js"></script></body></html>
+<header><div class=brand><svg width=32 height=32 viewBox="0 0 32 32" aria-hidden=true><path fill="none" stroke="currentColor" stroke-width="1.7" d="M2 28V13L18 3V28H2ZM10 28V17L29 6V28H10Z"/></svg>Elsewhere</div><button id=pulseTab>Pulse</button><button id=market>Homes</button><button id=activityTab onclick="view18(0)">Activity</button><button id=radar>Radar</button><button id=watch>Watchlist</button><button onclick="compare()">Compare profiles</button><small class=right>CO &nbsp; / &nbsp; Simulated</small>
+</header>
+<section id=activity18 hidden>
+<div class=xTop><h2>Price timeline</h2><button onclick="$('stream18').scrollIntoView()">Price activity ↓</button><button onclick="pulse17()">← Market Pulse</button></div>
+<div id=profiles18></div><div class=xGrid><div id=graph18></div><div class=pPanel id=ledger18></div></div>
+<div id=stream18 class=pPanel><div class=xTop><h2>Price activity</h2><b id=state18>Offline snapshot · no live feed</b></div>
+<p>Simulated activity · Select a price change to inspect the timeline.</p>
+<form onsubmit="event.preventDefault();updates18(true)"><input id=query18 aria-label="Search MLS feed" placeholder="Feed address, city or ZIP"><button>Search feed</button></form><div id=live18></div></div>
+</section>
+<section id="pulse" hidden><section id=cover20 aria-label="Featured Colorado homes"></section>
+<div class="pTop"><div><div class="pKicker">MARKET PULSE &nbsp; / &nbsp; DEC 21, 2026</div><h1 id="pTitle">Colorado</h1></div>
+<form id="pForm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#58766c" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" list="places17" id="pQuery" aria-label="City or ZIP" placeholder="Search city or ZIP" autocomplete="off"><datalist id="places17"></datalist><button>Explore</button></form></div>
+<div id="pChips"></div><button id=notice18 hidden onclick="view18(0);$('stream18').scrollIntoView()"></button><div id="pBody" aria-live="polite"></div><div id=picks18 class=pPanel></div>
+<footer>Portfolio demo · All properties, activity and market figures are simulated. Photos illustrate design concepts. <a href="https://github.com/HelmutLangDenim/Elsewhere">GitHub ↗</a></footer>
+</section>
+<div id=tape></div>
+<section id="regions" hidden>
+<div class="line top"><h2>Colorado <span class=label> / Market radar</span></h2><small class=right id=period></small></div>
+<div id=totals></div>
+<div class=regionTools>
+<div class=tabs id=geos><button onclick="scope('Metro')">Metro</button><button onclick="scope('County')">County</button><button onclick="scope('Zip')">ZIP</button></div>
+<input id=findArea type=search placeholder="City, county or ZIP" aria-label="Find a market">
+<select id=ranking aria-label="Rank markets"><option value=share>Highest cut share</option><option value=cuts>Most price cuts</option><option value=median>Lowest median ask</option><option value=days>Longest on market</option><option value=active>Most inventory</option><option value=yoy>Largest annual decline</option></select>
+<label><input type=checkbox id=verified checked> Unflagged only</label>
+<label><input type=checkbox id=minimum checked> 50+ active</label>
+</div>
+<div class=regionGrid>
+<div><div class="bar" id=areaCount></div><div id=areaRows></div><button id=more>Show more markets</button></div>
+<aside id=regionDetail></aside>
+</div>
+<footer>Portfolio demo · All properties, activity and market figures are simulated. Photos illustrate design concepts. <a href="https://github.com/HelmutLangDenim/Elsewhere">GitHub ↗</a></footer>
+</section>
+<section id="catalog" hidden>
+<div class="line top"><h2>Colorado homes</h2><button class=primary onclick="collection20()">24 photo galleries ↗</button><span id="coverage16" class="label right"></span></div>
+<div class="line" id="stats16"></div>
+<div class="regionTools">
+<input id="q16" type="search" aria-label="Location or address" placeholder="City, street or ZIP">
+<select id="max16" aria-label="Maximum asking price"><option value="">Any price</option><option value="250000">≤ $250k</option><option value="350000">≤ $350k</option><option value="500000">≤ $500k</option><option value="750000">≤ $750k</option><option value="1000000">≤ $1M</option></select>
+<select id="beds16" aria-label="Minimum bedrooms"><option value="">Beds</option><option value=2>2+ beds</option><option value=3>3+ beds</option><option value=4>4+ beds</option><option value=5>5+ beds</option></select>
+<select id="type16" aria-label="Property type"><option value="">All types</option></select>
+<select id="sort16" aria-label="Sort listings"><option>Biggest $ cut</option><option>Biggest % cut</option><option>Lowest ask</option><option>Highest ask</option><option>Lowest $/ft²</option><option>City A–Z</option></select>
+<label><input id="cuts16" type=checkbox> Price cuts only</label><label><input id="photosOnly20" type=checkbox> With photos</label>
+<button id="clear16">Reset</button></div>
+<div class="line" id="bar16"><b id="count16"></b><button class="right" id="featured16">6 photo profiles ↗</button></div>
+<div id="grid16"><div><div id="list16"></div><div class="line page16"><button id=prev16>← Prev</button><span id=page16></span><button id=next16>Next →</button></div></div><aside id="details16"></aside></div>
+<footer>Portfolio demo · All properties, activity and market figures are simulated. Photos illustrate design concepts. <a href="https://github.com/HelmutLangDenim/Elsewhere">GitHub ↗</a></footer>
+</section>
+<main id=homeDesk><div class="line top"><h2>Colorado Springs <span class=label> / 06 homes</span></h2><div id=summary></div></div>
+<section id=hero><div id=gallery>
+<div id=media><div id=missing></div><img id=pic alt="" onclick="viewer()"><span id=badge></span><div class=line><button onclick="photo(-1)" aria-label="Previous photo">‹</button><span id=number></span><button onclick="photo(1)" aria-label="Next photo">›</button><button onclick="viewer()" aria-label="Enlarge photo">⛶</button><a id=source class=right target=_blank rel=noreferrer>Demo info ↗</a></div></div>
+<div class=strip id=thumbs></div></div><div id=stats></div></section>
+<div class=controls><h2 id=heading>Market board</h2><input class=right aria-label="Search homes" placeholder="Street or ZIP code" id=search type=search><select id=filter aria-label="Listing status"><option>All homes</option><option>For sale</option><option>Sold</option></select><select id=sort aria-label="Sort homes"><option>Biggest cut</option><option>Lowest price</option><option>Lowest $/ft²</option><option>Latest event</option></select></div>
+<div class=list><table><thead><tr><th>Property</th><th>Ask</th><th>Last sale</th><th>Latest event</th><th>2025 tax</th><th>Price / ft²</th><th>Watch</th></tr></thead><tbody id=rows></tbody></table><div hidden id=empty>No matching homes. Adjust your filters or use ☆ to watch a property.</div></div>
+<footer>Portfolio demo · All properties, activity and market figures are simulated. Photos illustrate design concepts. <a href="https://github.com/HelmutLangDenim/Elsewhere">GitHub ↗</a></footer></main>
+<dialog id=collection20 aria-label="Photo collection"></dialog><dialog id=property19 aria-label="Explore property"></dialog><dialog id=modal></dialog>
+<script src="market.js"></script>
+<script>
+const $=id=>document.getElementById(id),usd=n=>'$'+Math.round(n).toLocaleString('en-US')
+const date=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+function enrich(h){
+ const last=h.events.at(-1),sale=h.events.findLast(e=>e.type==='Sold'),list=h.events.findLast(e=>e.type==='Listed')
+ const sold=last.type==='Sold',cut=(list.price-last.price)/list.price*100
+ return {...h,last,sale,list,sold,cut,psf:last.price/h.sqft,status:sold?'Sold':'For sale'}
+}
+const homes=properties.map(enrich)
+let selected=0,pos=0,only=false,saved=[],plans={}
+try{saved=JSON.parse(localStorage.ewWatch13||'[]');plans=JSON.parse(localStorage.ewPlans13||'{}')}catch{}
+function persist(){try{localStorage.ewWatch13=JSON.stringify(saved);localStorage.ewPlans13=JSON.stringify(plans)}catch{$('heading').textContent='Saved for this session only'}}
+let series='Listing',cursor=-1
+const embedded = null
+function asset(h,j){return h.photos[j]}
+function fallback(el,i,j){
+ if(el.dataset.failed){el.hidden=true;return}
+ el.dataset.failed='yes';el.src=homes[i].photos[j]
+}
+function thumb(h,j,css=''){return '<img class="'+css+'" alt="" src="'+asset(h,j)+'" onerror="fallback(this,'+h.id+','+j+')">'}
+function photo(delta){
+ const h=homes[selected];pos=(pos+delta+h.photos.length)%h.photos.length
+ const img=$('pic');img.hidden=false;img.alt=h.address+' • listing photo '+(pos+1)
+ $('missing').innerHTML='<a href="'+h.source+'" target="_blank" rel="noreferrer">Demo info ↗</a>'
+ delete img.dataset.failed;img.onerror=()=>fallback(img,h.id,pos)
+ img.src=asset(h,pos);$('source').href=h.source;$('number').textContent=(pos+1)+' / '+h.photos.length
+ $('badge').textContent=h.status+' · '+h.zip
+ $('thumbs').innerHTML=h.photos.map((u,j)=>`<button aria-label="Photo ${j+1}" class="${j===pos?'current':''}" onclick="photo(${j}-pos)">${thumb(h,j)}</button>`).join('')
+ if($('modal').open&&$('modal').classList.contains('viewer'))bigPhoto()
+}
+function bigPhoto(){
+ const h=homes[selected]
+ $('zoomArea').innerHTML=`<img id=full alt="${h.address}" onclick="this.classList.toggle('large')" src="${asset(h,pos)}" onerror="fallback(this,${selected},${pos})">`
+ $('bigCount').textContent=(pos+1)+' / '+h.photos.length
+ let start
+ $('full').ontouchstart=e=>start=e.touches[0].clientX
+ $('full').ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>55&&!$('full').classList.contains('large'))photo(dx<0?1:-1)}
+}
+function viewer(){
+ $('modal').className='viewer'
+ $('modal').innerHTML=`<div class=line><b>${homes[selected].address}</b><button class=right onclick="photo(-1)">←</button><span id=bigCount></span><button onclick="photo(1)">→</button><button onclick="$('modal').close()">Close</button></div><div id=zoomArea></div><div class=bar style="color:white">Click to zoom · Swipe or use arrow keys <a href="${homes[selected].source}" target=_blank rel=noreferrer>Photo source ↗</a></div>`
+ $('modal').showModal();bigPhoto()
+}
+function compare(){
+ $('modal').className='wide'
+ const options=i=>homes.map(h=>'<option value="'+h.id+'" '+(i===h.id?'selected':'')+'>'+h.address+'</option>').join('')
+ let other=saved.find(i=>i!==selected)??(selected+1)%homes.length
+ $('modal').innerHTML=`<div class=line><h2>Head to head</h2><button class=right onclick="$('modal').close()">Close</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px"><select style="min-width:0" aria-label="First property" id=leftHouse>${options(selected)}</select><select style="min-width:0" aria-label="Second property" id=rightHouse>${options(other)}</select></div><div id=match></div>`
+ function update(){
+ const pair=[homes[+$('leftHouse').value],homes[+$('rightHouse').value]]
+ $('match').innerHTML=pair[0]===pair[1]?'<p>Pick two different homes.</p>':'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">'+pair.map(h=>`<div style="min-width:0"><div style="aspect-ratio:1.6;overflow:hidden;border-radius:6px">${thumb(h,0,'duo')}</div><p><b>${h.address}</b></p>${[['Status',h.status],['Ask',h.sold?'—':usd(h.last.price)],['Last sale',usd(h.sale.price)],['Sale date',date(h.sale.date)],['Area',h.sqft+' ft²'],['Price per ft²',usd(h.psf)],['2025 tax',usd(h.tax)],['Change vs list',((h.last.price/h.list.price-1)*100).toFixed(1)+'%']].map(([l,v])=>'<div style="padding:6px 0;border-top:1px solid var(--line)"><small>'+l+'</small><br><b>'+v+'</b></div>').join('')}<button class=primary onclick="$('modal').close();openHome(${h.id})">View home</button></div>`).join('')+'</div>'
+ }
+ $('leftHouse').onchange=$('rightHouse').onchange=update;update();$('modal').showModal();$('modal').scrollTop=0
+}
+function chartEvents(h){return h.events.filter(e=>series==='Listing'?e.date>=h.list.date:e.type==='Sold')}
+function plot(h){
+ const events=chartEvents(h),last=events.length-1
+ const start=Date.parse(events[0].date),span=Date.parse(events[last].date)-start
+ const prices=events.map(e=>e.price),low=Math.min(...prices),high=Math.max(...prices)
+ const points=events.map(e=>[10+(span?400*(Date.parse(e.date)-start)/span:200),high===low?56:94-76*(e.price-low)/(high-low)])
+ const path=points.map(([x,y],i)=>i===0?'M'+x+' '+y:'C'+(points[i-1][0]+(x-points[i-1][0])*.32)+' '+points[i-1][1]+' '+(x-(x-points[i-1][0])*.32)+' '+y+' '+x+' '+y).join(' ')
+ const color=series==='Listing'?'#ac7a36':'#82561e'
+ $('scrub').innerHTML=`<svg viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="fade" x2="0" y2="100%"><stop stop-color="${color}" stop-opacity=".22"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+ <path d="M0 18H420M0 56H420M0 94H420" stroke="#d3cfc5" stroke-dasharray="3 4"/>
+ <path d="${path} V110 H${points[0][0]} Z" fill="url(#fade)"/>
+ <path d="${path}" fill="none" stroke="${color}" stroke-width="2.6" ${series==='Sales'?'stroke-dasharray="4 5"':''}/>
+ ${points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'"/>').join('')}
+ <path id=guide stroke="#443d3a" stroke-dasharray="2 2"/><circle id=dot r=6 fill="white" stroke="${color}" stroke-width=3 /></svg>`
+ const show=i=>{
+ cursor=i;const e=events[i],[x,y]=points[i]
+ $('guide').setAttribute('d','M'+x+' 4V108');$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',y)
+ $('readout').textContent=date(e.date)+' · '+e.type+' '+usd(e.price)
+ $('scrub').setAttribute('aria-valuenow',i);$('scrub').setAttribute('aria-valuetext',$('readout').textContent)
+ }
+ $('scrub').setAttribute('aria-valuemax',last)
+ $('scrub').onpointermove=$('scrub').onpointerdown=e=>{
+ const rect=$('scrub').getBoundingClientRect(),x=(e.clientX-rect.left)*420/rect.width
+ show(points.reduce((best,p,i)=>Math.abs(p[0]-x)<Math.abs(points[best][0]-x)?i:best,0))
+ }
+ $('scrub').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();show(Math.max(0,Math.min(last,cursor+(e.key==='ArrowLeft'?-1:1))))}}
+ show(last)
+}
+function detail(){
+ const h=homes[selected],diff=h.last.price-h.list.price
+ const line=diff===0?(h.sold?'Sold at list':'At list'):(diff<0?'▼ ':'▲ ')+Math.abs(h.cut).toFixed(1)+'% · '+usd(Math.abs(diff))
+ $('stats').innerHTML=`<div class=line><span class=label>${h.status} / CO ${h.zip} / ${date(h.last.date)}</span><button class="star right" onclick="toggle(${h.id})" aria-label="Toggle watchlist">${saved.includes(h.id)?'★':'☆'}</button></div>
+ <h1>${h.address}</h1><div class=info>${h.beds?h.beds+' beds &nbsp; / &nbsp; ':''}${h.baths} baths &nbsp; / &nbsp; ${h.sqft.toLocaleString('en-US')} ft² &nbsp; / &nbsp; ${usd(h.psf)}/ft²</div>
+ <div class=pair><div><div class=label>${h.sold?'Sale price':'Asking price'}</div><div class=price>${usd(h.last.price)}</div></div><div style="text-align:right"><span class="delta ${diff>0?'up':''}">${line}</span><div class=label>vs. ${usd(h.list.price)} list</div></div></div>
+ <div class=actions19><button onclick="sheet19(homes[${h.id}])">Overview</button><button onclick="sheet19(homes[${h.id}],'money')">Monthly cost</button><button onclick="sheet19(homes[${h.id}],'near')">Nearby</button></div><div class=line><b>Price action</b><div class="tabs right">${['Listing','Sales'].map(x=>`<button class="${series===x?'active':''}" onclick="series='${x}';detail()">${x}</button>`).join('')}</div></div>
+ <div id=scrub tabindex=0 role=slider aria-label="Price event" aria-valuemin=0></div>
+ <div class=bar><span id=readout></span><span>${chartEvents(h).length} events</span></div>
+ <div class=buttons><button class=primary onclick="analyze()">Run numbers</button><button onclick="view18(stock16.length+selected)">Timeline</button><button onclick="historyView()">Events</button><a class=btn rel=noreferrer target=_blank href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Colorado Springs, CO '+h.zip)}">Explore ↗</a></div>
+ <small>${h.note} <a href="${h.source}" rel=noreferrer target=_blank>${h.mls} ↗</a></small>`
+ plot(h)
+}
+function toggle(id){saved=saved.includes(id)?saved.filter(i=>i!==id):saved.concat(id);persist();render()}
+function selectHome(id){selected=id;pos=0;photo(0);detail();board();$('hero').scrollIntoView({block:'start'})}
+function filtered(){
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').selectedIndex
+ return homes.filter(h=>(!only||saved.includes(h.id))&&(!f||h.sold===(f===2))&&(h.address+' '+h.zip).toLowerCase().includes(q)).sort((a,b)=>[Number(a.sold)-Number(b.sold)||b.cut-a.cut,a.last.price-b.last.price,a.psf-b.psf,b.last.date.localeCompare(a.last.date)][$('sort').selectedIndex])
+}
+function board(){
+ const items=filtered()
+ $('empty').hidden=items.length>0
+ $('rows').innerHTML=items.map(h=>`<tr onclick="selectHome(${h.id})" class="${selected===h.id?'chosen':''}"><td><div class=line>${thumb(h,0,'thumb')}<button class=name>${h.address}<small>${h.status} · ${h.zip}</small></button></div></td>
+ <td><span class=mobile>Ask</span>${h.sold?'—':usd(h.last.price)}</td><td><span class=mobile>Last sale</span>${usd(h.sale.price)}</td><td>${date(h.last.date)}</td><td>${usd(h.tax)}</td><td><span class=mobile>Per ft²</span>${usd(h.psf)}</td>
+ <td><button class=star aria-label="Watch ${h.address}" onclick="event.stopPropagation();toggle(${h.id})">${saved.includes(h.id)?'★':'☆'}</button></td></tr>`).join('')
+ $('watch').textContent='Watchlist'+(saved.length+saves16.size?' '+(saved.length+saves16.size):'')
+ $('heading').textContent=only?'Watchlist':'Market board'
+ $('watch').classList.toggle('active',only);$('market').classList.toggle('active',!only)
+}
+function render(){
+ const items=filtered()
+ $('hero').hidden=!items.length
+ if(items.length&&!items.some(h=>h.id===selected)){selected=items[0].id;pos=0;photo(0)}
+ detail();board()
+}
+function openHome(id){only=false;$('filter').selectedIndex=0;$('search').value='';$('hero').hidden=false;selectHome(id)}
+function dialog(content,title){
+ $('modal').className=''
+ const h=homes[selected]
+ $('modal').innerHTML='<div class=line><h2>'+(title||h.address)+'</h2><button class=right aria-label="Close" onclick="$(\'modal\').close()">✕</button></div>'+content
+ $('modal').showModal();$('modal').scrollTop=0
+}
+function historyView(){
+ const h=homes[selected]
+ dialog('<p class=muted>Selected events · 2025 property tax '+usd(h.tax)+'</p>'+h.events.slice().reverse().map(e=>'<div class=record><span>'+date(e.date)+'</span><span>'+e.type+'</span><b>'+usd(e.price)+'</b></div>').join('')+'<p>'+h.note+'</p><a href="'+h.source+'" target=_blank rel=noreferrer>Check Concept · '+h.mls+' ↗</a>')
+}
+function scenario({purchase,rent,expenses,work,other,resale}){
+ const net=(rent-expenses)*12
+ return {yield:net/purchase*100,margin:resale-purchase-work-other}
+}
+function analyze(extra){
+ const h=extra?{id:extra.key,address:extra.address,last:{price:extra.ask}}:homes[selected],a=plans[h.id]||{purchase:h.last.price}
+ dialog('<p>What if? <small>Only the starting purchase price comes from the '+(h.sold?'sale':'listing')+'. Enter your own estimates in USD.</small></p><form id=plan>'+
+ Object.entries({purchase:'Purchase price',rent:'Monthly rent',expenses:'Monthly operating costs',work:'Renovation budget',other:'Other project costs',resale:'Resale price'}).map(([key,title])=>'<label>'+title+'<input name="'+key+'" type=number min="'+(key==='purchase'?1:0)+'" max=99999999 step=any inputmode=decimal value="'+(Number.isFinite(a[key])?a[key]:'')+'" '+(key==='purchase'?'required':'')+'></label>').join('')+
+ '<div id=results></div><small>Rental yield uses annual net operating income divided by purchase price, before debt service. Include vacancy and taxes in expenses. For resale, include financing, holding and closing costs in other costs.</small><p><button class=primary>Save assumptions</button></p></form>',h.address)
+ const form=$('plan')
+ function read(){return Object.fromEntries(Array.from(form.querySelectorAll('input'),e=>[e.name,e.valueAsNumber]))}
+ function update(){
+ const m=scenario(read())
+ $('results').innerHTML=form.checkValidity()?'Rental yield · <b>'+(Number.isFinite(m.yield)?m.yield.toFixed(2)+'%':'Enter rent and costs')+'</b><br>Resale margin · <b>'+(Number.isFinite(m.margin)?(m.margin<0?'−':'')+usd(Math.abs(m.margin)):'Enter project figures')+'</b>':'Check the amounts above.'
+ }
+ form.oninput=update;form.onsubmit=e=>{e.preventDefault();plans[h.id]=read();persist();$('modal').close()};update()
+}
+const allRegions=colorado.rows, state=allRegions.find(r=>r.kind==='State')
+const n15=v=>v==null?'—':v.toLocaleString('en-US')
+const p15=v=>v==null?'—':(v*100).toFixed(1)+'%'
+const dollars15=v=>v==null?'—':usd(v)
+const share15=r=>r.share>=0&&r.share<=1?r.share:null
+const title15=r=>r.kind==='Zip'?r.code+' · '+r.name:r.name+(r.kind==='County'?' County':'')
+const regionKey=r=>r.kind+r.code
+let scopeName='Metro',limit15=12,pinned='',chosen15='',found15=[]
+try{pinned=localStorage.ewArea15||''}catch{}
+function showRadar(yes){
+ $('activityTab').classList.toggle('active',false)
+ $('activity18').hidden=true
+ $('pulse').hidden=true;$('pulseTab').classList.toggle('active',false)
+ $('catalog').hidden=true
+ $('regions').hidden=!yes;$('homeDesk').hidden=yes;$('tape').hidden=yes
+ $('radar').classList.toggle('active',yes);$('market').classList.toggle('active',!yes&&!only);$('watch').classList.toggle('active',!yes&&only)
+ if(yes)drawAreas()
+}
+function scope(kind){scopeName=kind;$('findArea').value='';chosen15='';limit15=12;drawAreas()}
+function findRegions(){
+ const q=$('findArea').value.trim().toLowerCase(),key=$('ranking').value||'share'
+ const field=r=>key==='share'?share15(r):r[key]
+ return allRegions.filter(r=>r.kind!=='State'&&(q?(title15(r)+' '+r.kind).toLowerCase().includes(q):r.kind===scopeName)
+ &&(q||(!$('verified').checked||!r.flag)&&(!$('minimum').checked||r.active>=50)))
+ .sort((a,b)=>Number(a.flag)-Number(b.flag)||Number(field(a)==null)-Number(field(b)==null)||(field(a)-field(b))*(key==='median'||key==='yoy'?1:-1)||title15(a).localeCompare(title15(b)))
+}
+function pickArea(key){
+ chosen15=key;drawAreas()
+ if(typeof matchMedia==='function'&&matchMedia('(max-width:790px)').matches)$('regionDetail').scrollIntoView({block:'start'})
+}
+function pinArea(){
+ pinned=pinned===chosen15?'':chosen15
+ try{localStorage.ewArea15=pinned}catch{}
+ drawAreas()
+}
+function homeArea(){
+ const r=allRegions.find(x=>regionKey(x)===pinned)
+ if(r){scopeName=r.kind;$('findArea').value=title15(r);chosen15=pinned;limit15=12;drawAreas()}
+}
+function goHomes(code){
+ only=false;$('search').value=code||'';$('filter').selectedIndex=0;showRadar(false);render();window.scrollTo(0,0)
+}
+function drawAreas(){
+ const query=$('findArea').value.trim(),rank=$('ranking').value
+ $('geos').innerHTML=['Metro','County','Zip'].map(k=>`<button class="${!query&&scopeName===k?'active':''}" onclick="scope('${k}')">${k==='Zip'?'ZIP':k}</button>`).join('')
+ $('verified').disabled=$('minimum').disabled=!!query
+ found15=findRegions()
+ const sel=found15.find(r=>regionKey(r)===chosen15)||found15[0]
+ chosen15=sel?regionKey(sel):''
+ $('areaCount').innerHTML='<span>'+found15.length+(query?' matches · all sizes & flags':' areas')+'</span>'+(pinned?'<button onclick="homeArea()">★ My area</button>':'<span>Monthly snapshot</span>')
+ $('areaRows').innerHTML=found15.slice(0,limit15).map(r=>{
+ const score=rank==='yoy'?p15(r.yoy):rank==='days'?n15(r.days):rank==='cuts'?n15(r.cuts):rank==='active'?n15(r.active):p15(share15(r))
+ const metric={days:'Days',yoy:'Ask YoY',cuts:'Cuts',active:'Active'}[rank]||'Cut share'
+ return `<button class="${r===sel?'selected':''}" onclick="pickArea('${regionKey(r)}')"><div><b>${pinned===regionKey(r)?'★ ':''}${title15(r)}</b><small>${r.kind} ${r.flag?'· Review':''}</small></div><div>${dollars15(r.median)}<small>Median ask</small></div><div>${rank==='cuts'?n15(r.active):n15(r.cuts)}<small>${rank==='cuts'?'Active':'Cuts'}</small></div><div><strong>${score}</strong><small>${metric}</small>${metric==='Cut share'?'<i style="width:'+100*share15(r)+'%"></i>':''}</div></button>`
+ }).join('')||'<p>No matching area in this monthly release. Try a nearby city or another ZIP.</p>'
+ $('more').hidden=limit15>=found15.length
+ $('regionDetail').hidden=!sel
+ if(!sel)return
+ const r=sel,share=share15(r),gap=share==null?null:(share-state.share)*100
+ const matches16=r.kind==='Zip'?stock16.filter(h=>h.zip===r.code):r.kind==='Metro'?stock16.filter(h=>h.city.toLowerCase()===r.name.split('-')[0].toLowerCase()):[]
+ const linked=r.kind==='Zip'?homes.filter(h=>h.zip===r.code).length:r.kind==='Metro'&&r.name==='Colorado Springs'||r.kind==='County'&&r.name==='El Paso'?homes.length:0
+ $('regionDetail').innerHTML=`<span class=label>${r.kind} · Colorado</span><h2>${title15(r)}</h2>
+ ${r.flag?'<p class=delta>Source flagged unusual values. Review before comparing.</p>':''}
+ <p><b>${p15(share)} cut share</b> ${gap===null?'· unavailable or out of range':'· '+Math.abs(gap).toFixed(1)+' points '+(gap>=0?'above':'below')+' Colorado'}</p>
+ ${[['Active inventory',n15(r.active)],['Listings with cuts',n15(r.cuts)],['New listings',n15(r.fresh)],['Median ask',dollars15(r.median)],['Median ask vs last year',p15(r.yoy)],['Median ask / ft²',dollars15(r.sqft)],['Median days on market',n15(r.days)]].map(([label,v])=>'<div class=line><span>'+label+'</span><b>'+v+'</b></div>').join('')}
+ <button class=primary onclick="pinArea()">${pinned===chosen15?'★ Remove home area':'☆ Set as my area'}</button>
+ ${matches16.length?'<button onclick="catalog16(false,'+(r.kind==='Zip'?JSON.stringify(r.code):'&quot;&quot;,'+JSON.stringify(matches16[0].city)).replaceAll('"','&quot;')+')">Browse '+matches16.length+' '+(r.kind==='Zip'?r.code:matches16[0].city)+' listings ↗</button>':''}
+ ${linked?'<button onclick="goHomes(\''+(r.kind==='Zip'?r.code:'')+'\')">Explore '+linked+' sample home'+(linked===1?'':'s')+'</button>':matches16.length?'':'<p class=muted>Use Homes to search for listings by city or ZIP.</p>'}`
+}
+// Keep search-result snapshots separate from homes with full transaction records.
+const stock16=listings16.rows.map(([address,city,zip,ask,type,beds,baths,size,cut,source,age],id)=>{
+ const key=zip+':'+address.toLowerCase()
+ return {address,city,zip,ask,type,beds,baths,size,cut,age,id,key,
+ provider:'Demo',url:attribution,
+ psf:size?ask/size:null,pct:cut?cut/(ask+cut):null,search:(address+' '+city+' '+zip).toLowerCase()}
+})
+const zip16=new Map(allRegions.filter(r=>r.kind==='Zip').map(r=>[r.code,r]))
+let saves16=new Set(),selection16=0,page16=0,watching16=false,visible16=[],group16=''
+try{saves16=new Set(JSON.parse(localStorage.ewSaved16||'[]'))}catch{}
+const pageSize16=30
+function saved16(i){
+ const key=stock16[i].key
+ if(saves16.has(key))saves16.delete(key);else saves16.add(key)
+ try{localStorage.ewSaved16=JSON.stringify([...saves16])}catch{}
+ refresh16(false)
+}
+function results16(){
+ const words=$('q16').value.trim().toLowerCase().replaceAll(',',' ').split(/\s+/)
+ const type=$('type16').value,max=+$('max16').value,beds=+$('beds16').value,rank=$('sort16').selectedIndex
+ const rows=stock16.filter(h=>(!zipFilter17||h.zip===zipFilter17)&&(rangeFilter17<0||bin17(h)===rangeFilter17)&&(!watching16||saves16.has(h.key))&&(!group16||group16===h.city)&&(!max||h.ask<=max)&&h.beds>=beds&&(!type||h.type===type)&&(!$('cuts16').checked||h.cut)&&(!$('photosOnly20').checked||mediaByKey20.has(h.key))&&words.every(t=>h.search.includes(t)))
+ const by=[(a,b)=>(b.cut||0)-(a.cut||0),(a,b)=>(b.pct||0)-(a.pct||0),(a,b)=>a.ask-b.ask,(a,b)=>b.ask-a.ask,(a,b)=>(a.psf??Infinity)-(b.psf??Infinity),(a,b)=>a.city.localeCompare(b.city)][rank]
+ return rows.sort((a,b)=>by(a,b)||a.ask-b.ask||a.id-b.id)
+}
+function clear16(){
+ rangeFilter17=-1;zipFilter17='';
+ group16='';$('q16').value='';$('type16').value='';$('beds16').value='';$('max16').value='';$('photosOnly20').checked=false;$('cuts16').checked=false;$('sort16').selectedIndex=0
+}
+function catalog16(watch=false,search='',city=''){
+ only=watch;watching16=watch;clear16();group16=city;$('q16').value=search||city
+ showRadar(false);$('homeDesk').hidden=true;$('catalog').hidden=false;$('tape').hidden=true
+ refresh16();if(typeof window!=='undefined')window.scrollTo(0,0)
+}
+function refresh16(reset=true){
+ visible16=results16()
+ if(reset)page16=0
+ const prices=visible16.map(h=>h.ask).sort((a,b)=>a-b),n=prices.length,mid=Math.floor(n/2)
+ const median=n?(prices[mid]+prices[Math.floor((n-1)/2)])/2:null
+ $('stats16').innerHTML=[['Matching homes',n15(n)],['Reported cuts',n15(visible16.filter(h=>h.cut).length)],['Median ask',dollars15(median)],['ZIP codes',new Set(visible16.map(h=>h.zip)).size]].map(([tag,v])=>'<div><span class=label>'+tag+'</span><b>'+v+'</b></div>').join('')
+ $('watch').textContent='Watchlist'+(saves16.size+saved.length?' '+(saves16.size+saved.length):'')
+ $('featured16').textContent=watching16?'Saved profiles ('+saved.length+')':'6 photo profiles ↗'
+ $('count16').textContent=watching16?'Saved listings':'Asking prices · Dec 2026'
+ if(rangeFilter17>=0)$('count16').textContent=range17(rangeFilter17)+' · Reset to clear'
+ page16=Math.max(0,Math.min(page16,Math.ceil(n/pageSize16)-1))
+ const start=page16*pageSize16,items=visible16.slice(start,start+pageSize16)
+ if(reset||!items.some(h=>h.id===selection16))selection16=items[0]?.id??-1
+ $('prev16').disabled=!page16;$('next16').disabled=start+pageSize16>=n
+ $('page16').textContent=n?(start+1)+'–'+(start+items.length)+' of '+n15(n):'0 matches'
+ $('list16').innerHTML=items.map(h=>`<div class="entry ${selection16===h.id?'chosen':''}" onclick="pick16(${h.id})"><button class=name>${h.address}<small>${h.city} · ${h.zip} · ${h.beds} bd / ${h.baths} ba</small></button><div>${usd(h.ask)}<small>${h.psf?usd(h.psf)+'/ft²':h.type}</small></div><div>${h.cut?'<b>−'+usd(h.cut)+'</b><small>~'+p15(h.pct)+' cut</small>':'—<small>No cut data</small>'}</div><button class=star aria-label="Watch ${h.address}" onclick="event.stopPropagation();saved16(${h.id})">${saves16.has(h.key)?'★':'☆'}</button></div>`).join('')||'<p>No matching listings. Try another ZIP or reset the filters.'+(watching16?' Use ☆ on Homes to save properties.':'')+'</p>'
+ detail16()
+}
+function pick16(id){
+ selection16=id;refresh16(false)
+ if(typeof matchMedia==='function'&&matchMedia('(max-width:850px)').matches)$('details16').scrollIntoView({block:'start'})
+}
+const checks17=new Map()
+function detail16(){
+ const h=stock16[selection16],el=$('details16');el.hidden=!h
+ if(!h)return
+ const checked17=checks17.get(h.key)
+ const place=h.city+', CO '+h.zip,region=zip16.get(h.zip)
+ const q=encodeURIComponent(place)
+ el.innerHTML=`${gallery20(h)}<div class=label>${h.type} / ${h.provider}</div><h2>${h.address}</h2><small>${h.city}, CO ${h.zip}</small><div class=price>${usd(h.ask)}</div>
+ ${h.cut?'<span class="delta">↓ '+usd(h.cut)+' · ~'+p15(h.pct)+'</span><small> Reported cut</small>':'<small>Price change unavailable</small>'}
+ <div class=actions19><button onclick="sheet19(stock16[${h.id}])">Overview</button><button onclick="sheet19(stock16[${h.id}],'money')">Monthly cost</button><button onclick="sheet19(stock16[${h.id}],'near')">Nearby</button></div>
+ ${detailChart18(h)}
+ ${checked17?'<p>Dec 21 spot check · '+checked17[1]+' <a target=_blank rel=noreferrer href="'+checked17[0]+'">View listing ↗</a></p>':''}
+ ${unusual17(h)?'<div class=pWarning>Large reported cut. Verify the price history at the source.</div>':''}
+ <div class=record>Bedrooms / bathrooms <b>${h.beds} / ${h.baths}</b></div>
+ <div class=record>Floor area <b>${h.size?n15(h.size)+' ft²':'—'}</b></div>
+ <div class=record>Asking price / ft² <b>${dollars15(h.psf)}</b></div>
+ ${region?'<div class=record>ZIP median ask · Nov 2026 <b>'+dollars15(region.median)+'</b></div>'+(region.flag?'<small>ZIP data flagged for review.</small>':''):''}
+ <div class=buttons><button class=primary onclick="analyze(stock16[${h.id}])">Run numbers</button><button onclick="saved16(${h.id})">${saves16.has(h.key)?'★ Saved':'☆ Save'}</button></div>
+ <a class=btn target=_blank rel=noreferrer href="https://www.google.com/maps/search/?api=1&query=${q}">Area map ↗</a>
+<p class=muted>Illustrative photos and simulated prices · No live offers</p>
+ <button class=back16 onclick="$('bar16').scrollIntoView()">Back to results ↓</button>`
+}
+function setup16(){
+ $('coverage16').textContent=n15(stock16.length)+' listings · '+new Set(stock16.map(h=>h.city.toLowerCase())).size+' localities · Dec 21'
+ $('type16').innerHTML='<option value="">All types</option>'+[...new Set(stock16.map(h=>h.type))].sort().map(t=>'<option>'+t+'</option>').join('')
+ for(const id of ['q16','max16','beds16','type16','sort16','cuts16','photosOnly20'])$(id).oninput=()=>{if(id==='q16'){group16='';zipFilter17=''}if(id==='max16')rangeFilter17=-1;refresh16()}
+ $('clear16').onclick=()=>{clear16();refresh16()}
+ for(const id of ['next16','prev16'])$(id).onclick=()=>{page16+=id==='next16'?1:-1;refresh16(false);$('bar16').scrollIntoView()}
+ $('featured16').onclick=()=>{only=watching16;$('search').value='';$('filter').selectedIndex=0;showRadar(false);render();if(only)$('heading').scrollIntoView({block:'center'})}
+ $('market').onclick=()=>catalog16();$('watch').onclick=()=>catalog16(true)
+}
+function setupAreas(){
+ $('period').textContent='Demo · '+new Date(colorado.month.slice(0,4)+'-'+colorado.month.slice(4)+'-01T12:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})
+ $('totals').innerHTML=[['Active listings',n15(state.active)],['Listings with cuts',n15(state.cuts)],['Median asking price',dollars15(state.median)],['Price-cut share',p15(state.share)]].map(([l,v])=>'<div><span class=label>'+l+'</span><b>'+v+'</b></div>').join('')
+ for(const id of ['ranking','verified','minimum','findArea'])$(id).oninput=()=>{chosen15='';limit15=12;drawAreas()}
+ $('more').onclick=()=>{limit15+=20;drawAreas()}
+ $('radar').onclick=()=>showRadar(true)
+ showRadar(true);if(pinned)homeArea()
+}
+const places17=[...new Set(stock16.flatMap(h=>[h.city,h.zip]))].sort()
+const safe17=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let place17='',band17=-1,rank17=0,rows17=[],local17=[],limit17=8
+const bins17=[0,200000,300000,400000,500000,600000,700000,800000,900000,1000000,1500000,2000000]
+const bin17=h=>bins17.findLastIndex(v=>h.ask>=v)
+const range17=i=>i<0?'All prices':i===11?'$2M and up':usd(bins17[i])+' – '+usd(bins17[i+1]-1)
+const unusual17=h=>h.pct>=.25
+function pulse17(place=place17,reset=false){
+ $('activityTab').classList.toggle('active',false)
+ $('activity18').hidden=true
+ if(reset){band17=-1;limit17=8}
+ place17=place
+ for(const id of ['catalog','regions','homeDesk','tape'])$(id).hidden=true
+ for(const id of ['market','radar','watch','pulseTab'])$(id).classList.toggle('active',id==='pulseTab')
+ $('pulse').hidden=false
+ $('pTitle').textContent=place||'Colorado'
+ $('pQuery').value=place
+ const chips=['','Colorado Springs','Denver','Aurora','Fort Collins','Boulder','Pueblo']
+ $('pChips').innerHTML=chips.map((s,i)=>`<button aria-pressed="${s===place}" onclick="pulse17(this.dataset.place,true)" data-place="${s}">${s||'Statewide'}</button>`).join('')
+ const pool=stock16.filter(h=>!place||h.city===place||h.zip===place)
+ const groups=bins17.map(()=>({n:0,c:0}))
+ for(const h of pool){let g=groups[bin17(h)];g.n++;if(h.cut)g.c++}
+ rows17=pool.filter(h=>band17<0||bin17(h)===band17)
+ const prices=rows17.map(h=>h.ask).sort((a,b)=>a-b),n=prices.length
+ const median=n?(prices[Math.floor(n/2)]+prices[Math.floor((n-1)/2)])/2:null
+ const cuts=rows17.filter(h=>h.cut),flagged=cuts.filter(unusual17).length
+ const counts=new Map()
+ for(const h of cuts){const key=place?h.zip:h.city;counts.set(key,(counts.get(key)||0)+1)}
+ local17=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,7)
+ const max=Math.max(...groups.map(g=>g.n),1)
+ const list=rank17===3?cuts.filter(unusual17):cuts.filter(h=>!unusual17(h))
+ list.sort([(a,b)=>b.pct-a.pct,(a,b)=>b.cut-a.cut,(a,b)=>a.ask-b.ask,(a,b)=>b.pct-a.pct][rank17])
+ $('pBody').innerHTML=`<div class="pLayout"><div class="pPanel pDark">
+ <div class=pLine><h2>Asking prices</h2><div class=pLegend><span>No cut recorded</span><span>Reported cut</span></div></div>
+ <div class=pNumbers>${[['Homes',n15(n)],['Price cuts',n15(cuts.length)],['Median ask',dollars15(median)]].map(([a,b])=>'<div><span>'+a+'</span><b>'+b+'</b></div>').join('')}</div>
+ <div class=pChart onmouseleave="$('pReadout').textContent=$('pReadout').dataset.default">${groups.map((g,i)=>`<button aria-label="${range17(i)}, ${g.n} homes, ${g.c} cuts" aria-pressed="${band17===i}" onfocus="read17(this)" onmouseenter="read17(this)" onclick="choose17(${i})">${n15(g.n)}<i style="height:${g.n?Math.max(2,142*g.n/max):0}px"><em style="height:${g.n?100*g.c/g.n:0}%"></em></i></button>`).join('')}</div>
+ <div class=pAxis><span>&lt;200k</span><span>200k</span><span>300k</span><span>400k</span><span>500k</span><span>600k</span><span>700k</span><span>800k</span><span>900k</span><span>1M</span><span>1.5M</span><span>2M+</span></div>
+ <div id=pReadout>${band17<0?'Select a bar to filter by price. Labels show the lower bound.':range17(band17)+' · Select again to clear.'}</div></div>
+ <div class=pPanel><h2>${place?'ZIP codes':'Cities'} with the most cuts</h2><div class=pSub>Reported reductions · ${range17(band17)}</div>
+ ${local17.map(([k,v],i)=>`<button class=pLocal onclick="pulse17(local17[${i}][0],false)"><span>${safe17(k)}</span><i><em style="width:${100*v/local17[0][1]}%"></em></i><b>${n15(v)} ↗</b></button>`).join('')||'No reductions in this range.'}
+ </div></div>
+ <div id=signalsHost19>${signals19(rows17)}</div><div id=photos19></div><div class="pPanel pBoard"><div class=pHead><div><h2>Price drops</h2><div class=pNote>${n15(list.length)} results · ${range17(band17)}</div></div>
+ <select aria-label="Rank reductions" onchange="rank17=this.selectedIndex;limit17=8;pulse17()">${['Largest % cut','Largest $ cut','Lowest asking price','Review large cuts ('+flagged+')'].map((s,i)=>'<option '+(rank17===i?'selected':'')+'>'+s+'</option>').join('')}</select>
+ <button id=pBrowse onclick="browse17()">Browse ${n15(n)} homes →</button></div>
+ ${flagged?'<div class=pWarning>'+flagged+' reported cuts of 25% or more need verification. '+(rank17===3?'Check for listing changes or data errors.':'These appear separately under “Review large cuts”.')+'</div>':''}
+ ${list.slice(0,limit17).map(h=>`<button class=pListing onclick="browse17(${h.id})"><span><b>${safe17(h.address)}</b><small>${safe17(h.city)} · ${h.zip}</small></span><span class=pExtra>${h.beds??'–'} bd · ${h.baths??'–'} ba<small>${h.size?n15(h.size)+' ft²':h.type}</small></span><b>${usd(h.ask)}</b><span class=pDrop>↓ ${usd(h.cut)}<small>−${p15(h.pct)}</small></span><span class="pExtra pNum">${h.provider} ↗</span></button>`).join('')||'<p>No matching cuts. Change the price range or ranking.</p>'}
+ ${list.length>limit17?'<button onclick="limit17+=12;pulse17()">Show more</button>':''}</div>`
+ const featured=homes.filter(h=>!place||place==='Colorado Springs'||place===h.zip).filter(h=>band17<0||bin17({ask:h.last.price})===band17).slice(0,3)
+ $('photos19').hidden=!featured.length
+ $('photos19').innerHTML='<div class=xTop><h2>Colorado Springs profiles</h2><button onclick="goHomes()">All six profiles ↗</button></div><div class=photoRail19>'+featured.map(h=>'<button onclick="goHomes();selectHome('+h.id+')"><span class=cover19>'+thumb(h,0)+'<em>'+(h.sold?'Sold':h.cut>0?'↓ '+h.cut.toFixed(1)+'% since listing':'Listed')+'</em></span><span class=caption19><b>'+usd(h.last.price)+'</b><span>'+safe17(h.address)+' · '+h.zip+'</span><small>'+(h.beds?h.beds+' bd · ':'')+h.baths+' ba · '+n15(h.sqft)+' ft² · '+date(h.last.date)+'</small></span></button>').join('')+'</div>'
+ explore18()
+ $('pReadout').dataset.default=$('pReadout').textContent
+}
+function read17(el){$('pReadout').textContent=el.getAttribute('aria-label')}
+function choose17(i){band17=band17===i?-1:i;limit17=8;pulse17()}
+function browse17(id){
+ only=false;watching16=false;clear16()
+ if(place17&&/^\d{5}$/.test(place17)){zipFilter17=place17;$('q16').value=place17}
+ else {group16=place17;$('q16').value=place17}
+ rangeFilter17=band17
+ showRadar(false);$('homeDesk').hidden=true;$('catalog').hidden=false;$('tape').hidden=true
+ refresh16()
+ if(id!=null){page16=Math.floor(visible16.findIndex(h=>h.id===id)/pageSize16);pick16(id)}
+ if(typeof window!=='undefined'&&(id==null||!matchMedia('(max-width:850px)').matches))window.scrollTo(0,0)
+}
+let rangeFilter17=-1,zipFilter17=''
+function setup17(){
+ $('places17').innerHTML=places17.map(s=>'<option value="'+safe17(s)+'"></option>').join('')
+ $('pulseTab').onclick=()=>pulse17()
+ $('pQuery').oninput=()=> $('pQuery').setCustomValidity('')
+ $('pForm').onsubmit=e=>{
+ e.preventDefault()
+ const q=$('pQuery').value.trim().toLowerCase(),s=places17.find(p=>p.toLowerCase()===q)
+ if(q&&!s){$('pQuery').setCustomValidity('Choose a city or ZIP in the snapshot.');$('pQuery').reportValidity();return}
+ pulse17(s||'',true)
+ }
+ pulse17()
+}
+// Source-specific event series. Do not infer dates from undated catalog cuts.
+const archive18=stock16.map(h=>({...h,source:attribution,credit:'Simulated history',events:historyFor(h.ask,h.cut)})).concat(homes.map(h=>({...h,credit:'Simulated history'})))
+const groups18=new Map()
+for(const h of stock16){
+ if(!h.psf)continue
+ const k=h.zip+'|'+h.type
+ if(!groups18.has(k))groups18.set(k,[])
+ groups18.get(k).push(h.psf)
+}
+for(const a of groups18.values())a.sort((a,b)=>a-b)
+function benchmark18(h){
+ const a=groups18.get(h.zip+'|'+h.type)
+ if(!h.psf||!a||a.length<6)return null
+ const n=a.length-1,at=i=>a[i]>=h.psf?a[i+1]:a[i]
+ const median=(at(Math.floor((n-1)/2))+at(Math.floor(n/2)))/2
+ return {median,n,gap:1-h.psf/median}
+}
+function opportunities18(rows){
+ return rows.filter(h=>h.cut&&!unusual17(h)).map(h=>({h,b:benchmark18(h)}))
+ .filter(x=>x.b&&x.b.gap>0).sort((a,b)=>b.h.pct-a.h.pct||b.b.gap-a.b.gap)
+}
+let focus18=0,months18=12,remote18=null
+const day18=s=>new Date(s).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+function view18(i=0){
+ if($('collection20').open)$('collection20').close()
+ $('activityTab').classList.toggle('active',true)
+ focus18=i;months18=12
+ for(const id of ['catalog','regions','homeDesk','tape','pulse'])$(id).hidden=true
+ for(const id of ['pulseTab','radar','market','watch'])$(id).classList.toggle('active',false)
+ $('activity18').hidden=false
+ draw18()
+ if(typeof window!=='undefined')window.scrollTo(0,0)
+}
+function series18(){
+ const all=(focus18===-1?remote18:archive18[focus18]).events
+ const cutoff=new Date(all.at(-1).date)
+ cutoff.setUTCMonth(cutoff.getUTCMonth()-months18)
+ return months18?all.filter(e=>Date.parse(e.date)>=cutoff.getTime()):all
+}
+function read18(i){
+ const a=series18(),e=a[i],prev=a[i-1]
+ if(!e||!points18[i])return
+ const price=usd(e.price),when=focus18===-1?stamp18(e.date):day18(e.date)
+ const shift=prev&&!['Listed','Sold'].includes(e.type)&&prev.price!==e.price?e.price-prev.price:0
+ $('quote18').textContent=price
+ $('event18').textContent=when+' · '+e.type
+ $('shift18').textContent=shift?(shift>0?'+':'−')+usd(Math.abs(shift))+' ('+(Math.abs(shift)/prev.price*100).toFixed(1)+'%)':''
+ $('shift18').dataset.trend=shift<0?'down':'up'
+ $('path18').setAttribute('aria-valuenow',i)
+ $('path18').setAttribute('aria-valuetext',when+' '+e.type+' '+price)
+ $('mark18').setAttribute('style','left:'+points18[i][0]+'%;top:'+points18[i][1]+'%')
+ $('guide18').setAttribute('style','left:'+points18[i][0]+'%')
+ $('mark18').dataset.sold=String(e.type==='Sold')
+ $('index18').textContent=(i+1)+' / '+a.length
+ $('back18').disabled=i===0
+ $('forward18').disabled=i===a.length-1
+ if(pointIndex18!==i&&pointIndex18>=0)$('record18-'+pointIndex18)?.setAttribute('aria-pressed','false')
+ $('record18-'+i)?.setAttribute('aria-pressed','true')
+ $('eventData19').innerHTML=eventSummary19(focus18<0?remote18:archive18[focus18],e)
+ pointIndex18=i
+}
+let points18=[],pointIndex18=-1,byEvent18=true
+function seek18(e){
+ if(e.type==='pointerdown')$('path18').dataset.picked='1'
+ if(e.type==='pointermove'&&!e.buttons&&$('path18').dataset.picked==='1')return
+ if(e.pointerType==='touch'&&e.type==='pointermove'&&!e.buttons)return
+ const rect=$('path18').getBoundingClientRect()
+ let best=Infinity,index=0
+ points18.forEach(([x,y],i)=>{
+  const dx=x*rect.width/100-(e.clientX-rect.left)
+  const dy=y*rect.height/100-(e.clientY-rect.top)
+  const distance=Math.hypot(dx,dy*0.18)
+  if(distance<=best){index=i;best=distance}
+ })
+ if(index!==pointIndex18)read18(index)
+}
+function key18(e){
+ const i=({ArrowLeft:pointIndex18-1,ArrowDown:pointIndex18-1,ArrowRight:pointIndex18+1,ArrowUp:pointIndex18+1,Home:0,End:points18.length-1})[e.key]
+ if(typeof i==='number'){e.preventDefault();e.stopPropagation();read18(i)}
+}
+function draw18(){
+ const h=focus18===-1?remote18:archive18[focus18],a=series18(),last=a.at(-1)
+ const prices=a.map(e=>e.price),lo=Math.min(...prices),hi=Math.max(...prices)
+ const start=Date.parse(a[0].date),span=Date.parse(last.date)-start
+ const stepGoal=Math.max((hi-lo)/4,hi*.005,1),unit=10**Math.floor(Math.log10(stepGoal))
+ const step=unit*[1,1.25,1.5,2,2.5,3,4,5,6,8,10].find(n=>unit*n>=stepGoal)
+ const floor=Math.max(0,Math.floor((lo-step*.12)/step)*step)
+ const ticks=Math.max(2,Math.ceil((hi+step*.12-floor)/step))
+ function tick(v){
+  if(v>=1000000&&v%10000===0)return '$'+v/1000000+'M'
+  if(v>=1000&&v%100===0)return '$'+v/1000+'k'
+  return usd(v)
+ }
+ const ys=Array.from({length:ticks+1},(_,i)=>'<div class="g18grid" style="top:'+i/ticks*100+'%"><span>'+tick(floor+(ticks-i)*step)+'</span></div>').join('')
+ points18=a.map((e,i)=>[
+  a.length===1?50:byEvent18||!span?100*i/(a.length-1):100*(Date.parse(e.date)-start)/span,
+  100-100*(e.price-floor)/(ticks*step)
+ ])
+ // Separate sales and fresh listing periods. The curved guides never extend beyond either observed price.
+ const segments=[]
+ points18.forEach(([x,y],i)=>{
+  if(!i||['Sold','Listed'].includes(a[i].type)||a[i-1].type==='Sold'||(!byEvent18&&Date.parse(a[i].date)-Date.parse(a[i-1].date)>366*86400000)){
+   segments.push({first:x,end:x,d:'M'+x+' '+y})
+  }else{
+   const s=segments.at(-1),[u,v]=points18[i-1],dx=(x-u)*.30
+   s.d+=' C'+(u+dx)+' '+v+' '+(x-dx)+' '+y+' '+x+' '+y
+   s.end=x
+  }
+ })
+ const paths=segments.filter(s=>s.end>s.first).map(s=>'<path d="'+s.d+' L'+s.end+' 100 L'+s.first+' 100 Z" fill="url(#wash18)"/><path d="'+s.d+'" fill="none" stroke="#ac7a36" stroke-width="2.75" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>').join('')
+ const label18=(t)=>new Date(t).toLocaleDateString('en-US',{timeZone:'UTC',...(span>366*86400000?{month:'short',year:'numeric'}:{month:'short',day:'numeric'})})
+ const labels=Array.from({length:5},(_,i)=>{
+  const k=Math.round(i*(a.length-1)/4)
+  const text=byEvent18||!span?(span<86400000?'#'+(k+1):label18(Date.parse(a[k].date))):label18(start+span*i/4)
+  const x=byEvent18||!span?points18[k][0]:i*25
+  if((byEvent18||!span)&&a.length<5&&i!==0&&i!==4)return ''
+  if(a.length===1)return i===0?'<span style="left:50%">'+day18(last.date)+'</span>':''
+  if(!byEvent18&&span>0&&span<7*86400000&&i!==0&&i!==4)return ''
+  return '<span class="g18tick'+i+'" style="left:'+x+'%">'+text+'</span>'
+ }).join('')
+ const orig=h.events.findLast(e=>e.type==='Listed')
+ const delta=orig&&last.type!=='Sold'?last.price-orig.price:null
+ const dots=points18.map(([x,y],i)=>'<i class="g18dot" data-sold="'+(a[i].type==='Sold')+'" style="left:'+x+'%;top:'+y+'%"></i>').join('')
+ $('graph18').innerHTML=`<div class="g18top"><div><div class="g18cap">${focus18<0?'OBSERVED ASKS':'PRICE HISTORY'} &nbsp; / &nbsp; ${safe17(h.zip)}</div><h2>${focus18<0?safe17(h.address):'<button class=address19 onclick="timeline19()">'+safe17(h.address)+' <span>↗</span></button>'}</h2></div>
+ <div class="g18switch" role=group aria-label="History window">${[3,12,60,0].map((m,i)=>'<button aria-pressed="'+(m===months18)+'" onclick="months18='+m+';draw18()">'+['3M','1Y','5Y','All'][i]+'</button>').join('')}</div></div>
+ <div class="g18quote"><strong id=quote18></strong><b id=shift18></b></div>
+ <div class="g18top"><span id=event18></span><div class="g18controls"><button id=back18 aria-label="Previous event" onclick="read18(pointIndex18-1)">‹</button><span id=index18></span><button id=forward18 aria-label="Next event" onclick="read18(pointIndex18+1)">›</button></div></div>
+ <div id=path18 role=slider tabindex=0 aria-label="Historical price by event" aria-valuemin=0 aria-valuemax="${a.length-1}" onkeydown="key18(event)" onpointerdown="seek18(event)" onpointermove="seek18(event)" onpointerleave="this.dataset.picked=0">
+ ${ys}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden=true>
+ <defs><linearGradient id=wash18 x1="0%" x2="0%" y1="0%" y2="100%" gradientUnits="userSpaceOnUse"><stop stop-color="#ac7a36" stop-opacity=".25"/><stop offset="1" stop-color="#ac7a36" stop-opacity=".015"/></linearGradient></defs>
+ ${paths}</svg>${dots}<div id=guide18></div><div id=mark18></div><div class="g18axis">${labels}</div></div>
+ <div class="g18top"><div class="g18legend"><span>Ask</span>${a.some(e=>e.type==='Sold')?'<span>Sale</span>':''}</div>
+ <div class="g18switch" role=group aria-label="Horizontal spacing"><button aria-pressed="${!byEvent18}" onclick="byEvent18=false;draw18()">Calendar</button><button aria-pressed="${byEvent18}" onclick="byEvent18=true;draw18()">By event</button></div></div>
+ <div id=eventData19></div>
+ ${focus18<0?'':`<div class=actions19><button onclick="timeline19()">View home ↗</button><button onclick="timeline19('money')">Monthly cost</button><button onclick="timeline19('near')">Nearby</button></div>`}
+ <div class="g18note">${delta!=null?(delta<0?'Down ':delta>0?'Up ':'Unchanged · ')+usd(Math.abs(delta))+' from '+usd(orig.price)+' listed '+day18(orig.date):'Only recorded events are shown.'}</div>
+ <small>${safe17(h.credit)} ${h.source?'<a href="'+h.source+'" target=_blank rel=noreferrer>Source ↗</a>':''} · ${a.length===1?'One event in this window.':byEvent18?'Equal event spacing.':'Lines guide the eye between observations.'} Window ends ${day18(last.date)}.</small>`
+ $('ledger18').innerHTML='<h2>Event history</h2>'+a.map((e,i)=>'<button id="record18-'+i+'" class=xRow onclick="read18('+i+')"><span>'+(focus18===-1?stamp18(e.date):day18(e.date))+'</span><b>'+safe17(e.type)+'</b><strong>'+usd(e.price)+'</strong></button>').reverse().join('')
+ $('profiles18').innerHTML='<select aria-label="Property timeline" onchange="view18(Number(this.value))">'+archive18.map((p,i)=>'<option value="'+i+'" '+(focus18===i?'selected':'')+'>'+safe17(p.address)+' · '+safe17(p.city||'Colorado Springs')+'</option>').join('')+'</select>'
+ read18(a.length-1)
+}
+function detailChart18(h){
+ const i=archive18.findIndex(p=>p.key===h.key),b=benchmark18(h)
+ return (i>=0?'<button class=primary onclick="view18('+i+')">Explore dated prices ↗</button>':
+ h.cut?'<div class=xPair><span>Prior ask ≈ '+usd(h.ask+h.cut)+'</span> → <b>'+usd(h.ask)+'</b></div><small>Prior ask inferred from the reported cut. No event date supplied.</small>':'<p>No dated price history available.</p>')+
+ (b?'<p>'+usd(h.psf)+'/ft² · '+p15(Math.abs(b.gap))+(b.gap>=0?' below ':' above ')+usd(b.median)+'/ft² median of '+b.n+' other '+safe17(h.type)+' records in '+h.zip+'.</p>':'')
+}
+function explore18(){
+ const picks=opportunities18(rows17)
+ $('picks18').innerHTML='<div class=xTop><h2>Opportunity watch</h2><b>'+n15(picks.length)+' matches</b></div><p>Below the ZIP median asking price per ft² for the same property type. At least five other records, ranked by reported cut percentage. Cuts of 25% or more are excluded for review. Condition and lot differences can explain the gap.</p>'+
+ (picks.slice(0,5).map(({h,b})=>'<button class=xRow onclick="browse17('+h.id+')"><span>'+safe17(h.address)+' · '+h.zip+'</span><b>−'+p15(h.pct)+' cut</b><strong>'+p15(b.gap)+' below</strong></button>').join('')||'No qualifying comparisons for this selection.')
+}
+let data18=null,offset18=0,seq18=0
+const stamp18=t=>new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
+async function updates18(reset=false){
+ if(beta21)return
+ if(reset)offset18=0
+ const seq=++seq18
+ if(typeof location==='undefined'||!/^https?:$/.test(location.protocol)){$('state18').textContent='Offline file · open the configured server to search MLS records';return}
+ try{
+ const res=await fetch('/api/activity?'+new URLSearchParams({q:$('query18').value,offset:offset18}),{cache:'no-store'})
+ if(!res.ok)throw Error()
+ const d=await res.json()
+ if(seq!==seq18)return
+ data18=d
+ $('state18').textContent=d.state+(d.synced?' · last completed '+stamp18(d.synced):' · snapshot only')
+ $('live18').innerHTML=''
+ $('notice18').hidden=d.state==='Disconnected'
+ if(d.state!=='Checked'){
+  $('notice18').textContent='Demo · '+d.state+' · View status →'
+  if(focus18===-1){remote18=null;focus18=0;draw18()}
+  return
+ }
+ const recent=d.changes.filter(e=>Date.now()-e.seen<3600000&&e.seen<=Date.now())
+ const big=recent.find(e=>e.kind==='Price cut'&&e.prior-e.ask>=50000)
+ $('notice18').textContent='Demo · '+($('query18').value?'Filtered · ':'')+(big?'Observed '+usd(big.prior-big.ask)+' cut · '+big.address:recent.length?'Observed in the past hour · '+recent.length+(d.changes.length===60?'+':'')+' updates':'Checked '+stamp18(d.synced))+' · View activity →'
+ $('live18').innerHTML='<h3>Changes observed in the last 7 days</h3><p>Observation times, not transaction times. Asking prices only. Up to 60 recent changes.</p>'+
+ (d.changes.map((e,i)=>'<button class=xRow onclick="inspect18('+i+',true)"><span>'+safe17(e.address)+' · '+stamp18(e.seen)+'</span><b>'+safe17(e.kind)+'</b><strong>'+(e.kind==='Price cut'?(e.prior-e.ask>=50000?'Large cut · ':'')+'−'+usd(e.prior-e.ask):safe17(e.status))+'</strong></button>').join('')||'No changes for this search.')+
+ '<h3>'+n15(d.total)+' feed records</h3>'+d.items.map((e,i)=>'<button class=xRow onclick="inspect18('+i+',false)"><span>'+safe17(e.address)+' · '+safe17(e.city)+'</span><b>'+safe17(e.status)+'</b><strong>'+dollars15(e.ask)+'</strong></button>').join('')+
+ (offset18?'<button onclick="offset18-=30;updates18()">Previous</button>':'')+(offset18+30<d.total?'<button onclick="offset18+=30;updates18()">Next</button>':'')
+ }catch{if(seq===seq18){$('notice18').hidden=true;$('state18').textContent='Feed unavailable';$('live18').innerHTML=''}}
+}
+async function inspect18(i,change){
+ const h=(change?data18.changes:data18.items)[i]
+ try{
+ const d=await (await fetch('/api/activity?id='+encodeURIComponent(h.id))).json()
+ const events=(d.history||[]).filter(e=>e.ask).map(e=>({date:new Date(e.seen).toISOString(),type:e.kind,price:e.ask}))
+ if(!events.length)throw Error()
+ remote18={address:h.address,zip:h.zip,credit:'Observed asks · local times, not closed prices',events}
+ view18(-1)
+ }catch{$('state18').textContent='No accessible dated asks for this record'}
+}
+// Reuse the desktop routes. The tab bar observes the same view state for deep links.
+function setupMobile18(){
+ if(typeof document==='undefined'||!document.body||!document.createElement||$('mobileNav18'))return
+ const routes=[
+  ['Pulse','M3 12h4l3-8 4 16 3-8h4',()=>pulse17()],
+  ['Homes','M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',()=>catalog16()],
+  ['Activity','M4 4v16h16M7 15l4-5 4 3 5-8M15 5h5v5',()=>view18(0)],
+  ['Radar','M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l8-8M12 12v.01',()=>showRadar(true)],
+  ['Watchlist','M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4Z',()=>catalog16(true)]
+ ]
+ const nav=document.createElement('nav')
+ nav.id='mobileNav18'
+ nav.setAttribute('aria-label','Main navigation')
+ const buttons=routes.map(([title,path,run])=>{
+  const button=document.createElement('button')
+  button.type='button'
+  button.innerHTML='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg><span>'+title+'</span>'
+  button.onclick=()=>{
+   if(!button.hasAttribute('aria-current')||!$('homeDesk').hidden)run()
+   window.scrollTo(0,0)
+  }
+  nav.appendChild(button)
+  return button
+ })
+ document.body.appendChild(nav)
+ const compareButton=document.querySelector('body>header button[onclick*="compare("]')
+ if(compareButton)compareButton.classList.add('compareMobile18')
+ const jump=document.createElement('button')
+ jump.id='jump18'
+ jump.textContent='See list ↓'
+ jump.onclick=()=>$('list16').scrollIntoView({block:'start'})
+ $('bar16').insertBefore(jump,$('featured16'))
+ const empty=document.createElement('div')
+ empty.id='mobileEmpty18'
+ empty.setAttribute('role','status')
+ $('list16').before(empty)
+ const update=()=>{
+  const active=!$('pulse').hidden?0:!$('activity18').hidden?2:!$('regions').hidden?3:only?4:1
+  buttons.forEach((b,i)=>{if(i===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})
+  const total=saves16.size+saved.length
+  buttons[4].setAttribute('aria-label',total?'Watchlist, '+total+' saved':'Watchlist')
+  buttons[4].classList.toggle('hasSaved18',total>0)
+  const none=!$('list16').childElementCount
+  empty.hidden=!none
+  jump.hidden=none
+  if(none)empty.textContent=only&&!saves16.size?'No homes saved yet. Tap a star in Homes to add one here.':'No homes match these filters. Try Reset or a different area.'
+ }
+ const observer=new MutationObserver(update)
+ for(const id of ['pulse','activity18','regions','catalog','homeDesk'])observer.observe($(id),{attributes:true,attributeFilter:['hidden']})
+ for(const id of ['watch','list16'])observer.observe($(id),{childList:true})
+ update()
+}
+function context19(h){
+ const p=h.ask||h.last?.price
+ return {...h,city:h.city||'Colorado Springs',ask:p,size:h.size||h.sqft,psf:(h.size||h.sqft)?p/(h.size||h.sqft):null}
+}
+function eventSummary19(h,e){
+ const orig=h.events.filter(t=>t.date<=e.date&&t.type==='Listed').at(-1)
+ const size=h.size||h.sqft
+ const diff=orig?e.price-orig.price:null
+ const days=orig?Math.floor((Date.parse(e.date)-Date.parse(orig.date))/86400000):null
+ const facts=[['Event price',usd(e.price)],['Per ft²',size?usd(e.price/size):'—']]
+ if(orig){
+  facts.push(['From list',(diff>0?'+':diff<0?'−':'')+p15(Math.abs(diff)/orig.price)],['Since list',days+'d'])
+ }
+ return facts.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
+}
+function timeline19(tab='about'){
+ const h=archive18[focus18]
+ if(!h)return
+ const event=series18()[pointIndex18]
+ sheet19(h,tab,event)
+}
+let sheetHome19=null
+function sheet19(raw,tab='about',e=null){
+ const h=context19(raw),box=$('property19')
+ const profile=h.mls!=null
+ const history=archive18.findIndex(p=>h.key?p.key===h.key:p.mls===h.mls)
+ const ask=e?e.price:h.ask
+ const size=h.size
+ const place=h.city+', CO '+h.zip
+ const origin=h.source||checks17.get(h.key)?.[0]||h.url
+ const comparison=profile?null:benchmark18(h)
+ const specs=[h.beds!=null?h.beds+' beds':'',h.baths!=null?h.baths+' baths':'',size?n15(size)+' ft²':'',size?usd(ask/size)+'/ft²':''].filter(Boolean).join(' · ')
+ const quoted=e?e.type+' · '+day18(e.date):h.last?(h.sold?'Sale':'Last ask')+' · '+day18(h.last.date):'Snapshot ask · Dec 21, 2026'
+ sheetHome19=h
+ box.innerHTML=`<div class=sheetTop19><strong>Elsewhere</strong><button type=button aria-label="Close property" onclick="$('property19').close()">×</button></div>
+ <div class=sheetBody19>
+ <h2>${safe17(h.address)}</h2><div class=meta19>${safe17(h.city)}, CO ${h.zip}</div>
+ <div class=quote19><strong>${usd(ask)}</strong><span>${safe17(quoted)}</span></div>
+ <div class=meta19>${specs}</div>
+ <div class=sheetTabs19>${['Overview','Monthly cost','Nearby'].map((label,i)=>'<button data-tab="'+['about','money','near'][i]+'" onclick="switch19(this.dataset.tab)">'+label+'</button>').join('')}</div>
+ <div id=about19>
+ ${gallery20(h)}
+ ${h.note?'<p>'+safe17(h.note)+'</p>':''}
+ ${e&&ask!==h.ask?'<p>The chart selection is '+usd(ask)+'. The separate property snapshot shows '+usd(h.ask)+'. The calculator starts at the selected price.</p>':''}
+ ${comparison?'<p>Other '+safe17(h.type.toLowerCase())+' records in '+h.zip+' have a median ask of <b>'+usd(comparison.median)+'/ft²</b> across '+comparison.n+' homes. This selected price is '+p15(Math.abs(1-ask/size/comparison.median))+(ask/size<comparison.median?' below':' above')+' that median.</p>':''}
+ ${h.tax?'<p>2025 property tax · '+usd(h.tax)+'</p>':''}
+ ${history>=0?'<button class=primary onclick="$(\'property19\').close();view18('+history+')">Price timeline ↗</button>':h.cut?'<p>Reported reduction · '+usd(h.cut)+'. No date was provided.</p>':'<p>No dated price history in this snapshot.</p>'}
+ <div class=external19><a target=_blank rel=noreferrer href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}">Area map ↗</a>${origin?'<a target=_blank rel=noreferrer href="'+safe17(origin)+'">'+(h.source||checks17.has(h.key)?'Demo data':'Demo data')+' ↗</a>':''}</div>
+ </div>
+ <div id=moneyPane19 hidden>${money19({...h,ask,last:{...h.last,price:ask}})}</div>
+ <div id=nearPane19 hidden>${nearby19(h)}</div>
+ </div>`
+ if(!box.open)box.showModal()
+ switch19(tab)
+}
+function switch19(tab){
+ const box=$('property19')
+ for(const b of box.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===tab))
+ $('about19').hidden=tab!=='about'
+ $('moneyPane19').hidden=tab!=='money'
+ $('nearPane19').hidden=tab!=='near'
+ box.scrollTop=0
+}
+function motion19(){
+ if(typeof IntersectionObserver==='undefined'||typeof document.querySelectorAll!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const io=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   const el=entry.target
+   io.unobserve(el)
+   if(typeof el.animate==='function')el.animate([{transform:'translateY(26px) scale(.984)',opacity:.42},{transform:'translateY(0) scale(1)',opacity:1}],{duration:430,easing:'cubic-bezier(.18,.78,.28,1)'})
+  }
+ },{threshold:0,rootMargin:'0px 0px -3% 0px'})
+ function observe(){
+  io.disconnect()
+  document.querySelectorAll('.pLayout>.pPanel,#photos19,#picks18,.pBoard,#signalsHost19,#stream18,#ledger18').forEach(el=>io.observe(el))
+ }
+ observe()
+ new MutationObserver(observe).observe($('pBody'),{childList:true})
+}
+// Each gallery owns its current index and failed images. The viewer opens above a property sheet.
+const g20Missing='<div class="g20missing">Photos unavailable</div>'
+function gallery20(h){
+ const profile=h.mls&&Array.isArray(h.photos)
+ const record=profile?{photos:h.photos.map((_,i)=>asset(h,i)),credit:'Concept · '+h.mls,source:h.source}:media20(h)
+ if(!record?.photos?.length)return g20Missing
+ const photos=record.photos.map((src,i)=>({src,backup:profile?h.photos[i]:record.originals[i]})).filter(p=>typeof p.src==='string'&&/^(https:\/\/|photos\/|data:image\/)/i.test(p.src))
+ if(!photos.length)return g20Missing
+ const title=safe17(h.address),credit=safe17(record.credit||'Listing photography')
+ const icon=(d)=>'<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="'+d+'"/></svg>'
+ const button=(name,d,action,cls)=>'<button type="button" aria-label="'+name+'" class="'+cls+'" onclick="'+action+'">'+icon(d)+'</button>'
+ const origin=/^https:\/\//i.test(record.source)?'<a target="_blank" rel="noopener noreferrer" href="'+safe17(record.source)+'">'+credit+' ↗</a>':credit
+ return '<div class="g20" role="region" aria-label="'+title+' photos" data-title="'+title+'" data-current="0" onkeydown="g20Keys(this,event)">'+
+ '<div class="g20scene" ontouchstart="g20Touch(this,event)" ontouchend="g20Swipe(this,event)">'+
+ '<button type="button" class="g20main" aria-label="Enlarge photo of '+title+'" onclick="g20Expand(this)"><img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="'+safe17(photos[0].src)+'" alt="'+title+', photo 1" onerror="g20Failure(this)"><span class="g20zoom">'+icon('M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5')+'</span></button>'+
+ '<span class="g20count" aria-live="polite" aria-atomic="true">1 / '+photos.length+'</span>'+
+ (photos.length>1?button('Previous photo','M15 5l-7 7 7 7','g20Step(this,-1)','g20prev')+button('Next photo','M9 5l7 7-7 7','g20Step(this,1)','g20next'):'')+
+ '</div><div class="g20thumbs"'+(photos.length<2?' hidden':'')+'>'+photos.map(({src,backup},i)=>'<button type="button" aria-pressed="'+(i===0)+'" aria-label="Show photo '+(i+1)+'" data-photo="'+i+'" onclick="g20Pick(this.closest(&quot;.g20&quot;),'+i+')"><img referrerpolicy="no-referrer" data-backup="'+safe17(backup||'')+'" alt="" loading="lazy" decoding="async" src="'+safe17(src)+'" onerror="g20Failure(this)"></button>').join('')+'</div><div class="g20credit">'+origin+'</div></div>'
+}
+function g20List(g){return [...g.querySelectorAll('[data-photo]:not([hidden])')]}
+function g20Pick(g,index){
+ const list=g20List(g),item=list.find(b=>+b.dataset.photo===index)
+ if(!item)return
+ const src=item.querySelector('img').getAttribute('src'),main=g.querySelector('.g20main img')
+ g.dataset.current=index
+ list.forEach(b=>b.setAttribute('aria-pressed',String(b===item)))
+ main.alt=g.dataset.title+', photo '+(index+1)
+ if(main.getAttribute('src')!==src)main.src=src
+ g.querySelector('.g20count').textContent=(list.indexOf(item)+1)+' / '+list.length
+ const strip=g.querySelector('.g20thumbs')
+ strip.hidden=list.length<2
+ g.querySelectorAll('.g20prev,.g20next').forEach(b=>b.hidden=strip.hidden)
+ if(!strip.hidden){
+  if(item.offsetLeft<strip.scrollLeft)strip.scrollLeft=item.offsetLeft
+  if(item.offsetLeft+item.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=item.offsetLeft+item.offsetWidth-strip.clientWidth
+ }
+}
+function g20Step(el,d){
+ const g=el.closest('.g20'),list=g20List(g)
+ if(!list.length)return
+ const i=list.findIndex(b=>b.dataset.photo===g.dataset.current)
+ g20Pick(g,+list[(i+d+list.length)%list.length].dataset.photo)
+}
+function g20Failure(img){
+ const g=img.closest('.g20')
+ if(!g||!g.isConnected)return
+ const b=img.closest('[data-photo]')||g.querySelector('[data-photo="'+g.dataset.current+'"]')
+ if(!b||b.hidden)return
+ const t=b.querySelector('img')
+ if(img.getAttribute('src')!==t.getAttribute('src'))return
+ if(t.dataset.backup&&t.dataset.backup!==t.getAttribute('src')){
+  t.src=t.dataset.backup
+  t.dataset.backup=''
+ }else b.hidden=true
+ const list=g20List(g)
+ if(!list.length){g.innerHTML=g20Missing;return}
+ const next=list.find(x=>x.dataset.photo===g.dataset.current)||list.find(x=>+x.dataset.photo>+g.dataset.current)||list[0]
+ g20Pick(g,+next.dataset.photo)
+}
+function g20Keys(g,e){
+ e.stopPropagation()
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();g20Step(g,e.key==='ArrowLeft'?-1:1)}
+}
+function g20Touch(el,e){
+ el.g20start=e.touches.length===1?e.touches[0]:null
+}
+function g20Swipe(el,e){
+ const start=el.g20start,end=e.changedTouches[0]
+ el.g20start=null
+ if(!start||!end)return
+ const dx=end.clientX-start.clientX,dy=end.clientY-start.clientY
+ if(Math.abs(dx)>38&&Math.abs(dx)>1.3*Math.abs(dy)){
+  el.g20until=Date.now()+400
+  g20Step(el,dx>0?-1:1)
+ }
+}
+function g20Expand(btn){
+ const source=btn.closest('.g20')
+ if(Date.now()<btn.parentElement.g20until)return
+ if(source.closest('.g20viewer')){source.closest('.g20viewer').close();return}
+ const dialog=document.createElement('dialog')
+ dialog.className='g20viewer'
+ dialog.setAttribute('aria-label','Photos of '+source.dataset.title)
+ dialog.innerHTML='<div class="g20bar"><b>'+safe17(source.dataset.title)+'</b><button type="button" autofocus aria-label="Close photos" onclick="this.closest(&quot;dialog&quot;).close()">×</button></div>'
+ const g=source.cloneNode(true)
+ g.querySelector('.g20main').setAttribute('aria-label','Return to listing')
+ dialog.appendChild(g)
+ dialog.onkeydown=e=>g20Keys(g,e)
+ dialog.onclose=()=>{
+  if(source.isConnected&&source.querySelector('.g20main'))g20Pick(source,+g.dataset.current)
+  dialog.remove()
+ }
+ document.body.appendChild(dialog)
+ dialog.showModal()
+ g20Pick(g,+g.dataset.current)
+}
+const extra20 = null
+const images20=stock16.map(h=>({...h,photos:gallery(h.id),credit:'Illustrative photos · Unsplash',source:attribution}))
+const mediaByKey20=new Map(images20.map(r=>[r.zip+':'+r.address.toLowerCase(),r]))
+function media20(h){
+ const r=mediaByKey20.get(h.key||h.zip+':'+h.address.toLowerCase())
+ return r?{...r,originals:r.photos}:null
+}
+const beta21=true
+const photoHomes21=[...homes,...stock16.filter((h,i)=>i%13===0)]
+const tour20=[stock16[100],homes[0],stock16[49],homes[2],stock16[27],homes[5]]
+const hd27=Object.fromEntries(tour20.map(h=>[h.address,{source:attribution}]))
+function heroSources27(h){return [picture(h.id%6,2300),h.id%2?'entry.png':'foyer.png']}
+const key21=h=>(h.mls?'homes':'stock16')+'['+h.id+']'
+function cut21(h){return h.mls?(h.sold?0:h.list.price-h.last.price):h.cut||0}
+function why21(raw){
+ const h=context19(raw),d=cut21(raw)
+ if(h.address==='Juniper Court')return 'Mountain escape · '+n15(h.size)+' ft²'
+ if(h.ask<200000&&!h.sold)return 'Under $200k · '+usd(h.ask/h.size)+'/ft²'
+ if(d>0)return usd(d)+(h.mls?' below list':' price cut')+' · '+(100*d/(d+h.ask)).toFixed(1)+'%'
+ return h.sold?'Sale archive':'Design pick · '+n15(h.size)+' ft²'
+}
+let featured20=0,carousel27
+function stories19(delta=0){
+ if(typeof Image==='undefined'||!$('cover20').querySelector){
+  featured20=(featured20+delta+tour20.length)%tour20.length
+  return
+ }
+ if(!carousel27)carousel27=mountHero27($('cover20'))
+ carousel27(delta)
+}
+function mountHero27(root){
+ const count=tour20.length,wrap=i=>(i+count)%count
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let paused=reduced.matches,visible=true,timer,request=0,target=featured20,current=null,changing=false
+ const cache=new Map()
+ root.setAttribute('aria-roledescription','carousel')
+ root.innerHTML=`
+ <div class=intro20><span class=mark20></span>
+ <h1>Colorado,<br><i>up close.</i></h1>
+ <div class=cta20><button id=tour27>Tour this home &nbsp; ↗</button><button onclick="collection20('picks')">Editor's picks &nbsp; →</button></div>
+ <small id=heroMissing27 hidden>Photo unavailable · See listing details</small></div>
+ <div class=reason21><span></span><small><a id="photoCredit27" target="_blank" rel="noopener noreferrer">Illustrative photo ↗</a> &nbsp; / &nbsp; Simulated market</small></div>
+ <div class=strip20>
+ <div id=address27></div><div id=price27></div><div id=rooms27></div><div id=size27></div>
+ <div class=arrows20><button aria-label="Previous home" onclick="stories19(-1)">←</button><button id=pause27></button><button aria-label="Next home" onclick="stories19(1)">→</button></div></div>`
+ $('tour27').onclick=()=>sheet19(tour20[featured20])
+ const pause=$('pause27')
+ function state(){
+  const label=paused?'Play featured homes':'Pause featured homes'
+  pause.title=label
+  pause.setAttribute('aria-label',label)
+  pause.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="display:block;margin:auto"><path d="'+(paused?'M4 2L14 8L4 14Z':'M3 2h3v12H3zM10 2h3v12h-3z')+'"/></svg>'
+  $('address27').setAttribute('aria-live',paused?'polite':'off')
+ }
+ function details(index){
+  featured20=index
+  $('photoCredit27').href=hd27[tour20[index].address].source
+  const raw=tour20[index],h=context19(raw),pad=n=>String(n).padStart(2,'0')
+  root.querySelector('.mark20').textContent=h.city+'  /  '+h.zip
+  root.querySelector('.reason21 span').textContent=why21(raw)
+  $('address27').innerHTML='<small>Featured / '+pad(index+1)+' of '+pad(count)+'</small>'+safe17(h.address)
+  $('price27').innerHTML='<small>Last ask</small>'+usd(h.ask)
+  $('rooms27').innerHTML='<small>Bed / Bath</small>'+(h.beds??'-')+' / '+(h.baths??'-')
+  $('size27').innerHTML='<small>Interior</small>'+n15(h.size)+' ft²'
+ }
+ function preload(index){
+  if(cache.has(index))return cache.get(index)
+  const ready=(async()=>{
+   for(const src of new Set(heroSources27(tour20[index]).filter(Boolean))){
+    const img=new Image()
+    img.className='coverImage20'
+    img.alt='Illustrative architecture'
+    img.referrerPolicy='no-referrer'
+    img.decoding='async'
+    img.fetchPriority=index===target?'high':'low'
+    img.src=src
+    let expiry
+    try{
+     const decoded=await Promise.race([img.decode().then(()=>true),new Promise(resolve=>{expiry=setTimeout(()=>resolve(false),4800)})])
+     if(decoded&&img.naturalWidth>=1600&&img.naturalHeight>=1000){
+      img.style.setProperty('--sourceWidth27',img.naturalWidth+'px')
+      img.style.setProperty('--sourceHeight27',img.naturalHeight+'px')
+      return img
+     }
+     if(!decoded)img.removeAttribute('src')
+    }catch{}finally{clearTimeout(expiry)}
+   }
+   cache.delete(index)
+   return null
+  })()
+  cache.set(index,ready)
+  return ready
+ }
+ function allowed(){
+  return !paused&&visible&&!document.hidden&&!$('pulse').hidden&&!document.querySelector('dialog[open]')&&!root.querySelector('.cta20:focus-within,.cta20:hover')
+ }
+ function schedule(){
+  clearTimeout(timer)
+  if(changing||!allowed())return
+  preload(wrap(featured20+1))
+  timer=setTimeout(()=>{if(allowed())show(1,true)},7000)
+ }
+ async function show(delta,auto=false){
+  clearTimeout(timer)
+  const ticket=++request
+  changing=true
+  target=wrap((auto?featured20:target)+delta)
+  if(!current)details(target)
+  let index=target,img=null
+  for(let i=0;i<(auto?count-1:1);i++){
+   img=await preload(index)
+   if(ticket!==request)return
+   if(auto&&!allowed()){target=featured20;changing=false;schedule();return}
+   if(img)break
+   if(auto)index=wrap(index+1)
+  }
+  if(img||!auto){
+   const old=current
+   // Keep the actual controls mounted, even during manual navigation.
+   for(const el of root.querySelectorAll('img.coverImage20'))if(el!==old){el.getAnimations?.().forEach(a=>a.cancel());el.remove()}
+   current=img
+   details(index)
+   $('heroMissing27').hidden=!!img
+   if(img&&old!==img){
+    root.prepend(img)
+    if(old&&!reduced.matches&&old.animate){
+     const fade=old.animate([{opacity:1},{opacity:0}],{duration:720,easing:'ease-in-out'})
+     fade.onfinish=()=>{if(old!==current)old.remove()}
+    }else old?.remove()
+   }else if(!img)old?.remove()
+  }
+  target=featured20
+  changing=false
+  schedule()
+ }
+ pause.onclick=()=>{paused=!paused;state();schedule()}
+ reduced.addEventListener('change',()=>{paused=reduced.matches;state();schedule()})
+ document.addEventListener('visibilitychange',schedule)
+ const observer=new MutationObserver(schedule)
+ observer.observe($('pulse'),{attributes:true,attributeFilter:['hidden']})
+ observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
+ if(typeof IntersectionObserver!=='undefined'){
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(root)
+ }
+ for(const name of ['focusin','focusout','pointerenter','pointerleave'])root.querySelector('.cta20').addEventListener(name,()=>setTimeout(schedule,0))
+ state()
+ return show
+}
+function pickList21(mode){
+ if(mode==='picks')return tour20
+ if(mode==='cuts')return photoHomes21.filter(h=>cut21(h)>0).sort((a,b)=>cut21(b)-cut21(a))
+ if(mode==='budget')return photoHomes21.filter(h=>!h.sold&&context19(h).ask<400000).sort((a,b)=>context19(a).ask-context19(b).ask)
+ return photoHomes21
+}
+function collection20(mode='all'){
+ const box=$('collection20'),list=pickList21(mode)
+ const labels={picks:'Editor’s picks',cuts:'Biggest drops',budget:'Under $400k',all:'All photos'}
+ const note={picks:'Six homes selected for design, price movement or a lower asking price.',cuts:'Sorted by dollar reduction. Profile cuts use the latest list price as the starting point. Catalog cuts use the source’s reported amount.',budget:'Lowest asking prices first. Sold profiles excluded.',all:'Includes sold homes for comparison.'}
+ box.innerHTML=`<div class=sheetTop19><strong>${labels[mode]} · ${list.length}</strong><button aria-label="Close collection" onclick="$('collection20').close()">×</button></div>
+ <div class=filters21>${Object.entries(labels).map(([k,v])=>`<button aria-pressed="${k===mode}" onclick="collection20('${k}')">${v} · ${pickList21(k).length}</button>`).join('')}</div>
+ <p class=caption21>${note[mode]} Simulated prices · Illustrative photos.</p>
+ <div class=grid20>${list.map(raw=>{
+ const h=context19(raw),r=media20(h),profile=!!h.mls,j=profile&&h.id===2?3:0
+ return `<button onclick="sheet19(${key21(raw)})"><span><img loading=lazy decoding=async alt="" src="${profile?asset(h,j):r.photos[0]}" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.replaceWith('Photo unavailable')" data-backup="${safe17(profile?h.photos[j]:r.originals[0])}"><em>${profile?h.photos.length:r.photos.length} photos</em></span><small>${safe17(h.city)} / ${h.zip}</small><b>${safe17(h.address)}</b>${h.sold?'Sold':'Ask'} · ${usd(h.ask)}<strong>${mode==='cuts'?usd(cut21(raw))+' reduction':why21(raw)}</strong></button>`
+ }).join('')}</div>`
+ box.onclose=()=>box.innerHTML=''
+ if(!box.open)box.showModal()
+ box.scrollTop=0
+}
+let s19Budget=500000, s19Mode='crossed', s19Pool=[], s19Page=0
+function s19Stats(rows,limit){
+ const within=rows.filter(h=>h.ask<=limit)
+ const cuts=within.filter(h=>h.cut>0&&!unusual17(h))
+ const crossed=cuts.filter(h=>h.ask+h.cut>limit).sort((a,b)=>b.cut-a.cut)
+ const discounted=opportunities18(cuts).map(x=>x.h)
+ return {within,cuts,crossed,discounted}
+}
+function s19Content(){
+ const {within,cuts,crossed,discounted}=s19Stats(s19Pool,s19Budget)
+ const total=s19Pool.length,ratio=total?100*within.length/total:0
+ const fmt=n=>n.toLocaleString('en-US')
+ const matches=s19Mode==='crossed'?crossed:discounted
+ const top=Math.max(0,Math.ceil(matches.length/3)-1)
+ s19Page=Math.min(s19Page,top)
+ const tabs=[['crossed','Under after cut',crossed.length],['discounted','Below ZIP $/ft²',discounted.length]]
+ const cards=matches.slice(s19Page*3,s19Page*3+3).map(h=>{
+  const b=benchmark18(h)
+  const line=s19Mode==='crossed'?'Prior ask ≈ '+usd(h.ask+h.cut):usd(h.psf)+'/ft² vs '+usd(b.median)+' median'
+  return `<button class="s19card" onclick="browse17(${h.id})"><span class="s19price">${usd(h.ask)} <span>↓ ${usd(h.cut)}</span></span><b>${safe17(h.address)}</b><small>${safe17(h.city)} · ${safe17(h.zip)} · ${safe17(h.type)}</small><span class="s19detail">${line} <i aria-hidden="true">↗</i></span></button>`
+ }).join('')
+ return `<div class="s19summary"><div class="s19ring" style="--s19ratio:${ratio}%"><b>${total?(ratio>0&&ratio<.1?'&lt;0.1':Number(ratio.toFixed(1)))+'%':'—'}</b></div><div><strong>${fmt(within.length)} of ${fmt(total)} homes</strong><span>Asking ${usd(s19Budget)} or less</span></div></div>
+ <div class="s19right"><div class="s19tabs">${tabs.map(([mode,title,n])=>`<button aria-pressed="${mode===s19Mode}" onclick="s19Change(this,'${mode}')">${title} <b>${fmt(n)}</b></button>`).join('')}</div>
+ <div class="s19cards">${cards||'<p>'+(total?'No matches here. Try a higher price or another area.':'No homes in this selection. Clear the price band or change area.')+'</p>'}</div>
+ <div class="s19bottom"><small>${s19Mode==='crossed'?'Prior ask estimated from the reported cut. These homes were above your limit before that cut.':'Reduced homes priced below the median per ft² of at least five other same-type listings in their ZIP.'} Cuts of 25% or more excluded from both lists.</small>
+ ${top?'<div class="s19pager"><button aria-label="Previous homes" onclick="s19Change(this,-1)" '+(!s19Page?'disabled':'')+'>←</button><span>'+(s19Page+1)+' / '+(top+1)+'</span><button aria-label="More homes" onclick="s19Change(this,1)" '+(s19Page===top?'disabled':'')+'>→</button></div>':''}</div></div>`
+}
+function s19Change(el,action){
+ const root=el.closest('.s19')
+ if(typeof action==='number')s19Page+=action
+ else {
+  if(action==='budget'){
+   const value=root.querySelector('input').valueAsNumber
+   if(!Number.isFinite(value)||value<1||value>1000000000)return
+   s19Budget=value
+  }else s19Mode=action
+  s19Page=0
+ }
+ root.querySelector('.s19results').innerHTML=s19Content()
+ if(action!=='budget')root.querySelector(typeof action==='number'?'.s19pager button:not(:disabled)':'.s19tabs [aria-pressed=true]')?.focus({preventScroll:true})
+}
+function signals19(rows){
+ s19Pool=rows;s19Page=0
+ return `<section class="s19" aria-label="Budget explorer"><div class="s19head"><h2>Within reach</h2>
+ <form onsubmit="event.preventDefault();s19Change(this,'budget')"><label>Max ask <span>$<input aria-label="Maximum asking price in dollars" type="number" min="1" max="1000000000" step="1" inputmode="numeric" required value="${s19Budget}"></span></label><button>Apply</button></form></div>
+ <div class="s19results" aria-live="polite">${s19Content()}</div></section>`
+}
+// Local scenario inputs. Each panel scopes its controls and calculations to its own property.
+const m19Fields=[
+ ['price','Purchase price ($)',1,1e10],['down','Down payment (%)',0,100],['rate','Annual rate (%)',0,100],['years','Term (years)',1,50],
+ ['tax','Annual tax ($)',0,1e9],['insurance','Annual insurance ($)',0,1e9],['hoa','HOA / mo ($)',0,1e8],['upkeep','Repairs / mo ($)',0,1e8],
+ ['mi','Mortgage ins. / mo ($)',0,1e8],['other','Other costs / mo ($)',0,1e8],
+ ['rent','Monthly rent ($)',0,1e9],['vacancy','Vacancy (%)',0,99.99]
+]
+const m19Scenarios=new Map()
+function m19Defaults(price){
+ return {price,down:20,rate:6.5,years:30,tax:Math.round(price*.006),insurance:1800,hoa:0,upkeep:Math.round(price*.01/12),mi:0,other:0,rent:'',vacancy:5}
+}
+function m19Calc(d){
+ const cash=d.price*d.down/100,loan=d.price-cash,r=d.rate/1200,n=d.years*12
+ const pi=r===0?loan/n:loan*r/(-Math.expm1(-n*Math.log1p(r)))
+ const escrow=(d.tax+d.insurance)/12,extras=d.hoa+d.upkeep+d.mi+d.other
+ const total=pi+escrow+extras,occupied=1-d.vacancy/100
+ return {cash,loan,pi,escrow,extras,total,breakEven:total/occupied,flow:d.rent===''||d.rent==null?null:d.rent*occupied-total}
+}
+function m19Report(d,invest){
+ const x=m19Calc(d),parts=[['Loan payment',x.pi],['Tax & insurance',x.escrow],['Other costs',x.extras]]
+ const signed=v=>(Math.round(v)<0?'−':Math.round(v)>0?'+':'')+usd(Math.abs(v))
+ const hasRent=invest&&x.flow!==null
+ const headline=invest?(hasRent?'Monthly cash flow':'Break-even rent'):'Monthly ownership'
+ const value=invest?(hasRent?signed(x.flow):usd(Math.ceil(x.breakEven))):usd(x.total)
+ const subtitle=invest?(hasRent?'Break-even rent '+usd(Math.ceil(x.breakEven))+' / mo':'Add rent below to see cash flow'):usd(x.cash)+' down · '+usd(x.loan)+' financed'
+ return '<div class="m19-k">'+headline+'</div><strong class="m19-big'+(hasRent&&x.flow<-.5?' m19-loss':'')+'">'+value+'</strong><div class="m19-sub">'+subtitle+'</div>'+
+ '<div class="m19-strip" aria-hidden="true">'+parts.map(([,v])=>'<i style="width:'+(x.total?100*v/x.total:0)+'%"></i>').join('')+'</div>'+
+ parts.map(([label,v])=>'<div class="m19-line"><span>'+label+'</span><b>'+usd(v)+'</b></div>').join('')+
+ (invest?'<div class="m19-line m19-sum"><span>Monthly ownership</span><b>'+usd(x.total)+'</b></div>':'')
+}
+function m19Paint(root){
+ const invest=root.dataset.mode==='rent',d={},out=root.querySelector('.m19-out')
+ root.querySelector('.m19-rental').hidden=!invest
+ root.querySelectorAll('[data-m19-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m19Mode===root.dataset.mode)))
+ for(const [k,label,min,max] of m19Fields){
+  const el=root.querySelector('[name="'+k+'"]')
+  if(k==='rent'&&el.value===''&&!el.validity.badInput){d[k]='';continue}
+  if(!invest&&(k==='rent'||k==='vacancy')&&!el.validity.valid){d[k]=k==='rent'?'':5;continue}
+  if(!el.validity.valid||el.value===''){
+   out.textContent='Check '+label.toLowerCase()+'. Enter '+min+' to '+max+(k==='years'?' in whole years.':'.')
+   return
+  }
+  d[k]=el.valueAsNumber
+ }
+ out.innerHTML=m19Report(d,invest)
+ m19Scenarios.set(root.dataset.home,{d,invest})
+}
+function m19Mode(btn){
+ const root=btn.closest('.m19')
+ root.dataset.mode=btn.dataset.m19Mode
+ m19Paint(root)
+}
+function m19Reset(btn){
+ const root=btn.closest('.m19'),d=m19Defaults(+root.dataset.price)
+ root.querySelectorAll('input').forEach(el=>{el.value=d[el.name]})
+ m19Paint(root)
+}
+function money19(h){
+ const price=Number(h.ask??h.last?.price)
+ if(!Number.isFinite(price)||price<=0)return '<p>Enter a property with a known price to estimate costs.</p>'
+ const key=JSON.stringify([h.zip,h.address,price]),{d,invest}=m19Scenarios.get(key)||{d:m19Defaults(price),invest:false}
+ const fields=(start,end)=>m19Fields.slice(start,end).map(([k,label,min,max])=>'<label>'+label+'<input type="number" inputmode="'+(k==='years'?'numeric':'decimal')+'" name="'+k+'" min="'+min+'" max="'+max+'" step="'+(k==='years'?'1':'any')+'" value="'+d[k]+'" '+(k==='rent'?'placeholder="Your estimate"':'required')+'></label>').join('')
+ const btn=(mode,name)=>'<button type="button" data-m19-mode="'+mode+'" aria-pressed="'+(invest===(mode==='rent'))+'" onclick="m19Mode(this)">'+name+'</button>'
+ return '<section class="m19" data-mode="'+(invest?'rent':'buy')+'" data-home="'+safe17(key)+'" data-price="'+price+'" oninput="m19Paint(this)" aria-label="Monthly cost scenario">'+
+ '<div class="m19-head"><b>Run the numbers</b><div>'+btn('buy','Buy')+btn('rent','Rent out')+'</div></div>'+
+ '<div class="m19-out" aria-live="polite">'+m19Report(d,invest)+'</div>'+
+ '<div class="m19-grid m19-rental" '+(invest?'':'hidden')+'>'+fields(10,12)+'</div>'+
+ '<div class="m19-disclose">Illustrative scenario · '+usd(price)+' starting price. Edit the sample costs before comparing.</div>'+
+ '<details><summary>Adjust assumptions</summary><div class="m19-grid">'+fields(0,10)+'</div>'+
+ '<div class="m19-disclose">Fixed-rate principal and interest plus tax, insurance, HOA, repairs, mortgage insurance and other monthly costs. Tax and repairs start at 0.6% and 1% per year of the starting price. Dollar inputs stay fixed as you change the offer. Add utilities or management under other costs. Closing costs and income taxes excluded.</div>'+
+ '<div class="m19-disclose"><a href="https://www.consumerfinance.gov/ask-cfpb/on-a-mortgage-whats-the-difference-between-my-principal-and-interest-payment-and-my-total-monthly-payment-en-1941/" target="_blank" rel="noreferrer">Mortgage cost guide ↗</a> · Cash flow equals rent after vacancy less monthly ownership. Break-even divides monthly ownership by the occupied fraction, rounded up to the next dollar. Displayed totals use unrounded amounts.</div>'+
+ '<button type="button" class="m19-reset" onclick="m19Reset(this)">Reset estimates</button></details></section>'
+}
+// Nearby school distances are published listing snapshots, not catchment designations.
+function nearby19(h){
+ const address=String(h.address||'').trim(),zip=String(h.zip||'').trim()
+ if(!address)return ''
+ const key=zip+':'+address.toLowerCase()
+ const schools=null
+ const city=zip==='80132'?'Monument':h.city||(zip.startsWith('809')?'Colorado Springs':'')
+ const origin=city+', CO '+zip
+ const enc=s=>encodeURIComponent(s).replaceAll("'","%27")
+ const link=(url,title,css='')=>'<a target="_blank" rel="noopener noreferrer" class="'+css+'" href="'+safe17(url)+'">'+title+'</a>'
+ const map=q=>'https://www.google.com/maps/search/?api=1&query='+enc(q+' near '+origin)
+ const route=q=>'https://www.google.com/maps/dir/?api=1&origin='+enc(origin)+'&destination='+enc(q.includes(', CO')?q:q+', '+city+', CO')
+ const labels=[['Schools','schools','M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7'],['Parks','parks and trails','M12 2 6 10h3l-5 7h16l-5-7h3zM12 17v5'],['Groceries','grocery stores','M2 4h3l3 12h11l3-9H6M9 20h1m8 0h1'],['Shopping','shopping malls and shopping centers','M5 7h14l2 14H3zM9 10V6a3 3 0 0 1 6 0v4']]
+ const local=[]
+ let body='<section class="nb19"><div class="nb19heading"><h2>Explore the area</h2>'+link(map('coffee shops'),'Cafés ↗')+'</div><p>'+safe17(origin)+'</p><div class="nb19links">'+labels.map(([title,q,path])=>link(map(q),'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="'+path+'"/></svg>'+title)).join('')+'</div>'
+ if(local.length)body+='<div class="nb19venues">'+local.map(([kind,name,street,source])=>'<div class="nb19row"><div><small>'+kind+'</small>'+link(source,name+' ↗')+'<span>'+street+'</span></div>'+link(route(street),'Route ↗','nb19route')+'</div>').join('')+'</div>'
+ if(schools){
+  body+='<details class="nb19schools" open><summary>Nearby schools</summary>'
+  for(let i=1;i<schools.length;i+=2)body+='<div class="nb19row">'+link(route(schools[i]),schools[i]+' ↗')+'<b>'+schools[i+1]+' mi</b></div>'
+  body+='<p>'+link(schools[0],'Distance source ↗')+' · Confirm enrollment with the district. Route lengths may vary.</p></details>'
+ }
+ return body+'<small>Categories and routes open Google Maps in this ZIP.</small></section>'
+}
+function init(){
+ $('state18').textContent='Simulated · December 2026';$('query18').form.hidden=true
+ $('live18').innerHTML=archive18.slice(0,24).map((h,i)=>({h,i})).filter(({h})=>h.cut).sort((a,b)=>b.h.cut-a.h.cut).map(({h,i})=>`<button class="eventDemo" onclick="view18(${i})">${h.address} · ${h.city} <b>↓ ${usd(h.cut)}</b></button>`).join('')
+ document.onkeydown=e=>{
+ if($('property19').open||!$('activity18').hidden||!$('pulse').hidden||!$('catalog').hidden||!$('regions').hidden||e.target.matches('input,select,textarea')||($('modal').open&&!$('modal').classList.contains('viewer')))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')photo(e.key==='ArrowLeft'?-1:1)
+ }
+ const active=homes.filter(h=>!h.sold),cut=active.reduce((a,b)=>a.cut>b.cut?a:b),low=active.reduce((a,b)=>a.last.price<b.last.price?a:b),recent=homes.filter(h=>h.sold).sort((a,b)=>b.last.date.localeCompare(a.last.date))[0]
+ $('summary').innerHTML=[['Biggest cut',cut,'−'+cut.cut.toFixed(1)+'%'],['Lowest ask',low,usd(low.last.price)],['Last sold',recent,usd(recent.last.price)]].map(([l,h,v])=>`<button class=metric onclick="openHome(${h.id})">${l} <b>${v}</b> ↗</button>`).join('')
+ $('tape').innerHTML=homes.map(h=>`<button onclick="openHome(${h.id})">${h.address.toUpperCase()} &nbsp; <b>${h.sold?'SOLD':'ASK'} ${usd(h.last.price)}</b><em>${!h.sold&&h.cut>0?"▼ "+h.cut.toFixed(1)+"%":""}</em></button>`).join('')
+ for(let id of ['filter','sort','search'])$(id).oninput=render
+ for(let id of ['market','watch'])$(id).onclick=()=>{only=id==='watch';showRadar(false);$('filter').selectedIndex=0;$('search').value='';render();if(only)$('heading').scrollIntoView({block:'center'})}
+ let x
+ $('pic').ontouchstart=e=>x=e.touches[0].clientX
+ $('pic').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>55)photo(dx>0?-1:1)}
+ photo(0);render();setupAreas();setup16();setup17()
+ setupMobile18();stories19();motion19()
+ if(typeof window!=='undefined'&&window.location.hash==='#activity')view18(0)
+}
+init()
+</script><script src="entrance.js">
+</script></body></html>
