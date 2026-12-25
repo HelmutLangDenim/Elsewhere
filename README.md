@@ -2,7 +2,7 @@
 
 **Colorado real estate explorer** · A product prototype by Ethan Ni
 
-[**Launch Elsewhere →**](https://helmutlangdenim.github.io/Elsewhere/) &nbsp; · &nbsp; [Explore price history](https://helmutlangdenim.github.io/Elsewhere/#activity) &nbsp; · &nbsp; [Try the 3D walkthrough](https://helmutlangdenim.github.io/Elsewhere/#room)
+[**Launch Elsewhere →**](https://helmutlangdenim.github.io/Elsewhere/) · [Explore price history](https://helmutlangdenim.github.io/Elsewhere/#activity) · [Try the 3D walkthrough](https://helmutlangdenim.github.io/Elsewhere/#room)
 
 Elsewhere brings the price-history charts familiar from resale marketplaces to home search. A listing might advertise a $40,000 cut after a $30,000 increase. The timeline shows both moves, so buyers can see that the home is only $10,000 below its original ask. They can then weigh that history against nearby asking prices and their estimated monthly costs before deciding whether to take a closer look.
 
@@ -23,6 +23,34 @@ A home drops from $525,000 to $485,000. Is it a good deal, or was it priced too 
 3. Use **Homes** to filter by city, price and bedrooms. Save a candidate, then revisit it in **Watchlist**.
 4. Explore **Radar** to compare inventory and price reductions by area.
 
+## Product Strategy & Development
+
+Elsewhere explores how real estate discovery can move beyond browsing listings toward informed decision-making. Inspired by the pricing transparency of platforms like StockX, the project brings historical pricing, market comparisons and affordability analysis into a single experience.
+
+### Core Development Principles
+
+- **Product differentiation:** Develop an opportunity-focused alternative to traditional real estate browsing platforms.
+- **Consumer understanding:** Address the financial uncertainty of first-time homebuyers and the opportunity-screening needs of real estate investors.
+- **Data-driven decision-making:** Provide accessible visualizations that help users evaluate price movements, affordability and local market conditions.
+- **Brand identity and user experience:** Establish a distinctive visual identity that combines architectural aesthetics with approachable, functional technology.
+- **Iterative product development:** Continuously evaluate functionality, identify shortcomings and refine the experience through prototype testing.
+- **Digital execution:** Translate a product concept into a functional, publicly accessible application using AI-assisted development and GitHub.
+
+## My Role
+
+As the creator of Elsewhere, I lead the product vision, audience definition, competitive positioning, feature prioritization, visual direction and iterative review. Development, testing and artwork are AI-assisted.
+
+The project represents an ongoing exploration of the intersection between business, marketing, consumer behavior, technology and digital product development.
+
+## Future Development
+
+- Licensed real estate data integration
+- Expanded historical pricing and market analytics
+- Personalized opportunity discovery
+- User testing and experience optimization
+- Improved photorealistic 3D environments
+- Scalable application infrastructure
+
 ## Implementation
 
 | Feature | Approach |
@@ -41,6 +69,3 @@ The public demo contains 288 fictional catalog homes across 12 Colorado cities a
 ## Run locally
 
 With Python 3 installed, run `python -m http.server 8000 --bind 127.0.0.1` in the extracted project directory. Open [localhost](http://127.0.0.1:8000/) and press Ctrl+C to stop the local server. Gallery photos require internet access.
-
-**My role** · Product concept, buyer workflows, visual direction and iterative review. Development, testing and artwork were AI-assisted.
-
