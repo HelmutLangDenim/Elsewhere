@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer">
 <title>Elsewhere · Colorado markets · Alpenglow</title>
 <meta name="theme-color" content="#ac7a36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elsewhere">
-<link rel="stylesheet" href="entrance.css"><link rel="stylesheet" href="market.css">
+<link rel="stylesheet" href="entrance.css?v=cb5dc27"><link rel="stylesheet" href="market.css?v=cb5dc27">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 :root{--paper:#f8f7f2;--ink:#242128;--ash:#6c6869;--line:#dcd9d3;--signal:#ff562c;--rust:#b23714;--mint:#08735e;--mono:"Cascadia Mono",Consolas,monospace}
@@ -820,7 +820,7 @@ html{scrollbar-width:thin}
 <div class=list><table><thead><tr><th>Property</th><th>Ask</th><th>Last sale</th><th>Latest event</th><th>2025 tax</th><th>Price / ft²</th><th>Watch</th></tr></thead><tbody id=rows></tbody></table><div hidden id=empty>No matching homes. Adjust your filters or use ☆ to watch a property.</div></div>
 <footer>Portfolio demo · All properties, activity and market figures are simulated. Photos illustrate design concepts. <a href="https://github.com/HelmutLangDenim/Elsewhere">GitHub ↗</a></footer></main>
 <dialog id=collection20 aria-label="Photo collection"></dialog><dialog id=property19 aria-label="Explore property"></dialog><dialog id=modal></dialog>
-<script src="market.js"></script>
+<script src="market.js?v=cb5dc27"></script>
 <script>
 const $=id=>document.getElementById(id),usd=n=>'$'+Math.round(n).toLocaleString('en-US')
 const date=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
@@ -1959,5 +1959,5 @@ function init(){
  if(typeof window!=='undefined'&&window.location.hash==='#activity')view18(0)
 }
 init()
-</script><script src="entrance.js">
+</script><script src="entrance.js?v=cb5dc27">
 </script></body></html>
