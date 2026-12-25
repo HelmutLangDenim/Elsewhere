@@ -4,6 +4,8 @@
 
 [**Launch Elsewhere →**](https://helmutlangdenim.github.io/Elsewhere/) &nbsp; · &nbsp; [Explore price history](https://helmutlangdenim.github.io/Elsewhere/#activity) &nbsp; · &nbsp; [Try the 3D walkthrough](https://helmutlangdenim.github.io/Elsewhere/#room)
 
+Elsewhere brings the price-history charts familiar from resale marketplaces to home search. A listing might advertise a $40,000 cut after a $30,000 increase. The timeline shows both moves, so buyers can see that the home is only $10,000 below its original ask. They can then weigh that history against nearby asking prices and their estimated monthly costs before deciding whether to take a closer look.
+
 [![Enter the Elsewhere mountain home](entry.png)](https://helmutlangdenim.github.io/Elsewhere/)
 
 ## Who Elsewhere is for
